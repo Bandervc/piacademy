@@ -51,7 +51,7 @@
 
   function bindWhatsApp(datos, raiz) {
     raiz.querySelectorAll('[data-wa]').forEach(function (el) {
-      var mensaje = N.aplicarPlantilla(datos.mensajes[el.dataset.wa] || '', valoresComunes(datos));
+      var mensaje = N.aplicarPlantilla((datos.mensajes || {})[el.dataset.wa] || '', valoresComunes(datos));
       el.setAttribute('href', N.urlWhatsApp(datos.contacto.whatsapp, mensaje));
       el.setAttribute('target', '_blank');
       el.setAttribute('rel', 'noopener');
@@ -106,7 +106,7 @@
           subPlantilla.remove();
         });
         copia.querySelectorAll('[data-campo-wa]').forEach(function (el) {
-          var mensaje = N.aplicarPlantilla(datos.mensajes[item[el.dataset.campoWa]] || '', valoresComunes(datos));
+          var mensaje = N.aplicarPlantilla((datos.mensajes || {})[item[el.dataset.campoWa]] || '', valoresComunes(datos));
           el.setAttribute('href', N.urlWhatsApp(datos.contacto.whatsapp, mensaje));
           el.setAttribute('target', '_blank');
           el.setAttribute('rel', 'noopener');
@@ -125,7 +125,7 @@
   // --- API que usan otras partes de la página ---------------------------
 
   function mensajeWhatsApp(clave, valores) {
-    return N.aplicarPlantilla(window.DATOS.mensajes[clave] || '', valores || {});
+    return N.aplicarPlantilla((window.DATOS.mensajes || {})[clave] || '', valores || {});
   }
 
   function abrirWhatsApp(clave, valores) {
@@ -1318,6 +1318,10 @@
     // El título lo escribe cada página en su <title> (index.html lo lleva
     // estático para que Google y Meta lo lean sin ejecutar JavaScript).
 
-    window.PiApp.modulos.forEach(function (iniciar) { iniciar(datos); });
+    // Cada módulo va aislado: si uno falla (por ejemplo, un HTML guardado en
+    // caché que pide una clave que datos.js ya no trae), los demás siguen.
+    window.PiApp.modulos.forEach(function (iniciar) {
+      try { iniciar(datos); } catch (error) { console.error('[PiApp] módulo con error:', iniciar.name, error); }
+    });
   });
 })();

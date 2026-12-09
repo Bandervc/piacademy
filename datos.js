@@ -5,8 +5,7 @@
    preguntas). Los textos, aulas, precios, fechas y enlaces de la página
    principal están escritos directamente en index.html, para que Google y
    Meta los lean sin ejecutar JavaScript. Para cambiarlos, edita index.html.
-   La versión anterior (Ciclo Integral PUCP y Beca 18) está en el historial
-   de git (commit 59c5aee).
+   La versión anterior de la web está en el historial de git (commit 59c5aee).
    ═══════════════════════════════════════════════════════════════ */
 
 window.DATOS = {
