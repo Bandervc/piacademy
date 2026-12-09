@@ -958,6 +958,9 @@
     // El ID vive en config.js, no en datos.js: el panel de administrador
     // regenera datos.js desde una plantilla fija y borraría esta clave.
     // Se mantiene datos.meta como respaldo por si quedó configurado ahí.
+    // index.html ya trae el código base en su <head>: no iniciar otra vez,
+    // o cada visita contaría dos PageView.
+    if (window.fbq) return;
     var id = (window.PI_CONFIG && window.PI_CONFIG.metaPixelId) ||
              (datos.meta && datos.meta.pixelId);
     if (!id) return;
@@ -988,16 +991,26 @@
 
   window.PiApp.evento = evento;
 
-  // --- Lead al tocar cualquier enlace de WhatsApp (wa.me) -----------------
+  // --- Lead al tocar un enlace de WhatsApp (wa.me) o de la comunidad -------
   // Los enlaces ya vienen escritos en el HTML con el código de origen al
   // final del mensaje, por ejemplo "(W1)". Un solo oyente en el documento
-  // cubre todos los botones, incluso los que se agreguen después.
+  // cubre todos los botones, incluso los que se agreguen después. Solo
+  // avisa al píxel: no cancela el clic, así el enlace se abre igual.
+  // Es el ÚNICO lugar que dispara Lead por estos enlaces (el flyer y el
+  // aviso de padres ya no lo hacen por su cuenta, para no contar doble).
   function iniciarSeguimientoWhatsApp() {
     document.addEventListener('click', function (e) {
-      var enlace = e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
+      var enlace = e.target.closest ? e.target.closest('a[href*="wa.me/"], a[href*="chat.whatsapp.com/"]') : null;
       if (!enlace) return;
+      var href = enlace.getAttribute('href') || '';
+
+      if (href.indexOf('chat.whatsapp.com/') !== -1) {
+        evento('Lead', { content_name: 'Comunidad WhatsApp', content_category: 'comunidad' });
+        return;
+      }
+
       var texto = '';
-      try { texto = decodeURIComponent((enlace.getAttribute('href').split('text=')[1] || '')); } catch (err) { /* mensaje ilegible */ }
+      try { texto = decodeURIComponent((href.split('text=')[1] || '')); } catch (err) { /* mensaje ilegible */ }
       var codigo = (texto.match(/\((W\d+)\)\s*$/) || [])[1] || 'sin_codigo';
       evento('Lead', { content_name: 'WhatsApp ' + codigo, content_category: codigo });
     });
@@ -1096,9 +1109,8 @@
     if (cta) {
       cta.addEventListener('click', function () {
         cerrarFlyer(MES);
-        if (window.PiApp.evento) {
-          window.PiApp.evento('Lead', { content_name: 'Comunidad WhatsApp' });
-        }
+        // El Lead de este enlace lo dispara el oyente general de
+        // iniciarSeguimientoWhatsApp (chat.whatsapp.com).
       });
     }
   }
@@ -1130,8 +1142,9 @@
         // o escriban por WhatsApp (mientras esté activo, el del test espera).
         silencioAlCerrar: 3 * DIA,
         silencioAlEntrar: 30 * DIA,
-        evento: 'Lead',
-        eventoExtra: { content_name: 'Consulta de Padres', content_category: 'Padres' },
+        // Sin evento propio: el clic en su enlace wa.me ya cuenta como Lead
+        // en iniciarSeguimientoWhatsApp.
+        evento: null,
       },
       {
         id: 'avisoTest',
@@ -1259,7 +1272,7 @@
       if (cta) {
         cta.addEventListener('click', function () {
           despedir(aviso, aviso.silencioAlEntrar);
-          if (window.PiApp.evento) window.PiApp.evento(aviso.evento, aviso.eventoExtra);
+          if (aviso.evento && window.PiApp.evento) window.PiApp.evento(aviso.evento, aviso.eventoExtra);
         });
       }
     });
