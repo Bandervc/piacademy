@@ -65,6 +65,109 @@
     };
   }
 
+  // --- Matrícula: aulas, precios y formas de pago según la fecha ---------
+  // Los precios también están escritos en index.html (es lo que leen Google
+  // y Meta). Una prueba automática comprueba que ambos coincidan: si cambias
+  // un precio, cámbialo en los dos sitios.
+  var LIMITE_PRONTO_PAGO = '2026-12-28T23:59:00-05:00';
+  var INICIO_POR_SEMANAS = '2027-01-11T00:00:00-05:00';
+  var CIERRE_MATRICULAS = '2027-02-05T23:59:00-05:00';
+
+  var AULAS = {
+    kids: {
+      nombre: 'Ciclo Kids',
+      grados: ['4.° de primaria', '5.° de primaria', '6.° de primaria'],
+      regular: 180, pronto: 135, cuotas: [90, 90], preVeranoGratis: false,
+      semanas: [160, 140, 120, 100],
+    },
+    escolar: {
+      nombre: 'Mate Cero Escolar',
+      grados: ['1.° de secundaria', '2.° de secundaria', '3.° de secundaria'],
+      regular: 225, pronto: 170, cuotas: [115, 110], preVeranoGratis: true,
+      semanas: [200, 175, 150, 125],
+    },
+    preformativo: {
+      nombre: 'Mate Cero Pre-Formativo',
+      grados: ['4.° de secundaria', '5.° de secundaria', 'Egresado(a)'],
+      regular: 270, pronto: 200, cuotas: [135, 135], preVeranoGratis: true,
+      semanas: [240, 210, 180, 150],
+    },
+  };
+
+  var SEMANAS = [
+    { desde: '2027-01-11T00:00:00-05:00', etiqueta: '11 de enero' },
+    { desde: '2027-01-18T00:00:00-05:00', etiqueta: '18 de enero' },
+    { desde: '2027-01-25T00:00:00-05:00', etiqueta: '25 de enero' },
+    { desde: '2027-02-01T00:00:00-05:00', etiqueta: '1 de febrero' },
+  ];
+
+  // Formas de pago disponibles hoy para un aula. Lista vacía = matrículas
+  // cerradas (o aula desconocida). "monto" es lo que se paga ahora.
+  function opcionesPago(aulaId, ahora) {
+    var aula = AULAS[aulaId];
+    if (!aula) return [];
+    var t = (ahora instanceof Date ? ahora : new Date()).getTime();
+    if (t > new Date(CIERRE_MATRICULAS).getTime()) return [];
+
+    var opciones = [];
+    if (t < new Date(INICIO_POR_SEMANAS).getTime()) {
+      if (t <= new Date(LIMITE_PRONTO_PAGO).getTime()) {
+        opciones.push({
+          id: 'pronto',
+          etiqueta: 'Pronto pago (pago único)',
+          monto: aula.pronto,
+          detalle: 'Ahorras S/ ' + (aula.regular - aula.pronto) + ' (precio regular S/ ' + aula.regular + ')' +
+            (aula.preVeranoGratis ? '. Incluye el Pre-Verano Sabatino gratis' : ''),
+        });
+      } else {
+        opciones.push({
+          id: 'regular',
+          etiqueta: 'Pago único',
+          monto: aula.regular,
+          detalle: 'Precio regular del ciclo completo',
+        });
+      }
+      opciones.push({
+        id: 'cuotas',
+        etiqueta: '2 cuotas, sin recargo',
+        monto: aula.cuotas[0],
+        detalle: 'Hoy pagas S/ ' + aula.cuotas[0] + ' y la segunda cuota (S/ ' + aula.cuotas[1] + ') vence el 1 de febrero',
+      });
+    } else {
+      var indice = 0;
+      SEMANAS.forEach(function (semana, i) {
+        if (t >= new Date(semana.desde).getTime()) indice = i;
+      });
+      opciones.push({
+        id: 'semanas',
+        etiqueta: 'Pago por semanas restantes',
+        monto: aula.semanas[indice],
+        detalle: 'Precio de la semana del ' + SEMANAS[indice].etiqueta,
+      });
+    }
+    return opciones;
+  }
+
+  // Mensaje de WhatsApp que se manda después de pagar. Termina con (W8), el
+  // código de origen de las matrículas hechas desde la web.
+  function mensajeMatricula(v) {
+    var lineas = [
+      'Hola, acabo de pagar mi matrícula del Ciclo Verano 2027.',
+      '',
+      '*Mis datos:*',
+      '- Alumno(a): ' + v.alumno,
+      '- Aula: ' + v.aula,
+      '- Grado: ' + v.grado,
+      '- Apoderado: ' + v.apoderado,
+      '- WhatsApp de contacto: ' + v.telefono,
+      '- Forma de pago: ' + v.forma,
+      '- Monto pagado: S/ ' + v.monto + ' por ' + v.metodo,
+      '',
+      'Te envío la captura del pago a continuación. (W8)',
+    ];
+    return lineas.join('\n');
+  }
+
   function validarDatos(datos) {
     var problemas = [];
     var whatsapp = normalizarNumero(leerRuta(datos, 'contacto.whatsapp'));
@@ -84,5 +187,9 @@
     dosDigitos: dosDigitos,
     tiempoRestante: tiempoRestante,
     validarDatos: validarDatos,
+    AULAS: AULAS,
+    SEMANAS: SEMANAS,
+    opcionesPago: opcionesPago,
+    mensajeMatricula: mensajeMatricula,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

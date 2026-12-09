@@ -75,3 +75,33 @@ test('el aviso de pronto pago destaca el 25 % de descuento y el ahorro en soles'
   assert.ok(/25 % de descuento/.test(m[1]));
   assert.ok(/S\/ 45, S\/ 55 o S\/ 70/.test(m[1]));
 });
+
+test('la matrícula: 6 botones abren el formulario y el formulario trae sus campos', () => {
+  assert.strictEqual((html.match(/data-matricula/g) || []).length, 6);
+  ['matAula', 'matGrado', 'matAlumno', 'matApoderado', 'matTelefono', 'matFormasLista', 'matEnviar', 'qr-yape.png'].forEach((id) => {
+    assert.ok(html.includes(id), `falta ${id} en el modal de matrícula`);
+  });
+});
+
+test('los precios de nucleo.js coinciden con los escritos en index.html', () => {
+  require('../nucleo.js');
+  const A = globalThis.PiNucleo.AULAS;
+  const S = globalThis.PiNucleo.SEMANAS;
+  const tarjetas = html.split('<!-- Aula ').slice(1, 4);
+  const orden = ['kids', 'escolar', 'preformativo'];
+  tarjetas.forEach((t, i) => {
+    const a = A[orden[i]];
+    assert.ok(t.includes(`Precio regular: <strong class="text-slate-900 text-base">S/ ${a.regular}</strong>`), `regular ${orden[i]}`);
+    assert.ok(t.includes(`<p class="text-3xl font-black text-slate-900">S/ ${a.pronto}</p>`), `pronto ${orden[i]}`);
+    assert.ok(t.includes(`Ahorras S/ ${a.regular - a.pronto}`), `ahorro ${orden[i]}`);
+    assert.ok(t.includes(`<strong>2 cuotas:</strong> S/ ${a.cuotas[0]} + S/ ${a.cuotas[1]}`), `cuotas ${orden[i]}`);
+  });
+  // tabla por semanas: filas = semanas, columnas = aulas
+  const filas = html.match(/<tr><th scope="row"[\s\S]*?<\/tr>/g) || [];
+  assert.strictEqual(filas.length, S.length);
+  filas.forEach((fila, r) => {
+    assert.ok(fila.includes(S[r].etiqueta), `semana ${S[r].etiqueta}`);
+    const montos = [...fila.matchAll(/S\/ (\d+)/g)].map((m) => Number(m[1]));
+    assert.deepStrictEqual(montos, orden.map((k) => A[k].semanas[r]), `fila ${S[r].etiqueta}`);
+  });
+});

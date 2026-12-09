@@ -871,6 +871,237 @@
 
   window.PiApp.modulos.push(iniciarModalPago);
 
+  // --- Matrícula: formulario + pago por Yape/Plin + WhatsApp (W8) ----------
+  // El markup vive en index.html (#modalMatricula) y los precios en nucleo.js
+  // (opcionesPago). Paso 1: datos del alumno(a) y forma de pago, que depende
+  // de la fecha de hoy. Paso 2: Yape o Plin y un botón que abre WhatsApp con
+  // los datos escritos, para que solo falte adjuntar la captura del pago.
+  function iniciarMatricula(datos) {
+    var modal = document.getElementById('modalMatricula');
+    if (!modal) return;
+
+    function el(id) { return document.getElementById(id); }
+    var paso1 = el('matPaso1');
+    var paso2 = el('matPaso2');
+    var form = el('matForm');
+    var selAula = el('matAula');
+    var selGrado = el('matGrado');
+    var lista = el('matFormasLista');
+    var aviso = el('matFormasAviso');
+    var resumen = el('matResumen');
+    var error = el('matError');
+    var botonContinuar = el('matContinuar');
+
+    var METODOS = {
+      yape: { nombre: 'Yape', qr: 'qr-yape.png' },
+      plin: { nombre: 'Plin', qr: 'qr-plin.png' },
+    };
+    var metodo = 'yape';
+    var ultimoFoco = null;
+    var pedido = null;   // lo que se manda por WhatsApp
+
+    function mostrarError(texto) {
+      error.textContent = texto || '';
+      error.classList.toggle('hidden', !texto);
+    }
+
+    function opcionElegida(opciones) {
+      var radio = form.querySelector('input[name="matForma"]:checked');
+      if (!radio) return null;
+      for (var i = 0; i < opciones.length; i++) { if (opciones[i].id === radio.value) return opciones[i]; }
+      return null;
+    }
+
+    var opcionesActuales = [];
+
+    function mostrarMonto() {
+      var opcion = opcionElegida(opcionesActuales);
+      el('matMonto').textContent = opcion ? String(opcion.monto) : '0';
+      resumen.classList.toggle('hidden', !opcion);
+    }
+
+    function poblarGrados() {
+      var aula = N.AULAS[selAula.value];
+      selGrado.innerHTML = '';
+      var vacio = document.createElement('option');
+      vacio.value = '';
+      vacio.textContent = aula ? 'Elige el grado' : 'Primero elige el aula';
+      selGrado.appendChild(vacio);
+      if (aula) {
+        aula.grados.forEach(function (g) {
+          var o = document.createElement('option');
+          o.value = g; o.textContent = g;
+          selGrado.appendChild(o);
+        });
+      }
+      selGrado.disabled = !aula;
+    }
+
+    function poblarFormas() {
+      lista.innerHTML = '';
+      opcionesActuales = N.opcionesPago(selAula.value, new Date());
+      if (!N.AULAS[selAula.value]) {
+        aviso.textContent = 'Elige el aula para ver las formas de pago y los montos.';
+        aviso.classList.remove('hidden');
+        botonContinuar.disabled = false;
+        botonContinuar.classList.remove('opacity-50', 'cursor-not-allowed');
+        mostrarMonto();
+        return;
+      }
+      if (!opcionesActuales.length) {
+        aviso.textContent = 'Las matrículas por la web cerraron el 5 de febrero. Escríbenos por WhatsApp y vemos si aún hay vacantes.';
+        aviso.classList.remove('hidden');
+        botonContinuar.disabled = true;
+        botonContinuar.classList.add('opacity-50', 'cursor-not-allowed');
+        mostrarMonto();
+        return;
+      }
+      aviso.classList.add('hidden');
+      botonContinuar.disabled = false;
+      botonContinuar.classList.remove('opacity-50', 'cursor-not-allowed');
+
+      opcionesActuales.forEach(function (op, i) {
+        var etiqueta = document.createElement('label');
+        etiqueta.className = 'flex items-start gap-3 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-purple-50';
+        var radio = document.createElement('input');
+        radio.type = 'radio'; radio.name = 'matForma'; radio.value = op.id;
+        radio.className = 'accent-brand-purple mt-1 shrink-0';
+        radio.checked = i === 0;
+        var texto = document.createElement('span');
+        texto.className = 'block min-w-0';
+        var titulo = document.createElement('span');
+        titulo.className = 'block text-sm font-bold text-slate-900';
+        titulo.textContent = op.etiqueta + ': S/ ' + op.monto;
+        var detalle = document.createElement('span');
+        detalle.className = 'block text-xs text-slate-600 mt-0.5';
+        detalle.textContent = op.detalle;
+        texto.appendChild(titulo); texto.appendChild(detalle);
+        etiqueta.appendChild(radio); etiqueta.appendChild(texto);
+        lista.appendChild(etiqueta);
+      });
+      mostrarMonto();
+    }
+
+    function irAPaso(numero) {
+      paso1.classList.toggle('hidden', numero !== 1);
+      paso2.classList.toggle('hidden', numero !== 2);
+      modal.firstElementChild.scrollTop = 0;
+    }
+
+    function abrir(aulaId) {
+      ultimoFoco = document.activeElement;
+      if (aulaId && N.AULAS[aulaId] && selAula.value !== aulaId) {
+        selAula.value = aulaId;
+        poblarGrados();
+      }
+      poblarFormas();   // la fecha de hoy puede haber cambiado las opciones
+      mostrarError('');
+      irAPaso(1);
+      modal.classList.remove('hidden');
+      var primero = !selAula.value ? selAula : (!selGrado.value ? selGrado : el('matAlumno'));
+      primero.focus();
+    }
+
+    function cerrar() {
+      modal.classList.add('hidden');
+      if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+    }
+
+    function actualizarEnlace() {
+      if (!pedido) return;
+      var mensaje = N.mensajeMatricula({
+        alumno: pedido.alumno, aula: pedido.aula, grado: pedido.grado,
+        apoderado: pedido.apoderado, telefono: pedido.telefono,
+        forma: pedido.forma, monto: pedido.monto, metodo: METODOS[metodo].nombre,
+      });
+      el('matEnviar').setAttribute('href', N.urlWhatsApp(datos.contacto.whatsapp, mensaje));
+    }
+
+    function activarMetodo(nuevo) {
+      metodo = nuevo;
+      var m = METODOS[metodo];
+      modal.querySelectorAll('.mat-tab').forEach(function (b) {
+        var activo = b.dataset.metodo === metodo;
+        b.dataset.activo = activo ? 'true' : 'false';
+        b.setAttribute('aria-selected', activo ? 'true' : 'false');
+      });
+      el('matQr').src = m.qr;
+      el('matQr').alt = 'Código QR de ' + m.nombre + ' de PiAcademy';
+      el('matMetodoEtiqueta').textContent = 'Número ' + m.nombre;
+      el('matPasoApp').textContent = m.nombre;
+      actualizarEnlace();
+    }
+
+    // --- eventos ---
+    document.addEventListener('click', function (e) {
+      var disparador = e.target.closest ? e.target.closest('[data-matricula]') : null;
+      if (!disparador) return;
+      e.preventDefault();
+      abrir(disparador.getAttribute('data-matricula'));
+    });
+
+    el('matCerrar').addEventListener('click', cerrar);
+    modal.addEventListener('click', function (e) { if (e.target === modal) cerrar(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) cerrar();
+    });
+
+    selAula.addEventListener('change', function () { poblarGrados(); poblarFormas(); mostrarError(''); });
+    lista.addEventListener('change', mostrarMonto);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      mostrarError('');
+      var aula = N.AULAS[selAula.value];
+      var opcion = opcionElegida(opcionesActuales);
+      var telefono = el('matTelefono').value.trim();
+      if (!aula || !opcion) { mostrarError('Elige el aula y la forma de pago.'); return; }
+      if (N.normalizarNumero(telefono).length < 9) { mostrarError('Escribe un número de WhatsApp de 9 dígitos, por ejemplo 912 345 678.'); el('matTelefono').focus(); return; }
+
+      pedido = {
+        alumno: el('matAlumno').value.trim().replace(/\s+/g, ' '),
+        apoderado: el('matApoderado').value.trim().replace(/\s+/g, ' '),
+        telefono: telefono,
+        aula: aula.nombre,
+        grado: selGrado.value,
+        forma: opcion.etiqueta + (opcion.id === 'cuotas' ? ' (pago de la 1.ª cuota)' : ''),
+        monto: opcion.monto,
+      };
+      el('matPagoMonto').textContent = String(opcion.monto);
+      el('matPasoMonto').textContent = String(opcion.monto);
+      el('matPagoDetalle').textContent = aula.nombre + ' · ' + opcion.etiqueta;
+      activarMetodo('yape');
+      irAPaso(2);
+
+      // Meta: llegó a la pantalla de pago. El Lead lo cuenta el clic en el
+      // botón de WhatsApp (iniciarSeguimientoWhatsApp), no este paso.
+      evento('InitiateCheckout', { content_name: aula.nombre, value: opcion.monto, currency: 'PEN' });
+    });
+
+    el('matVolver').addEventListener('click', function () { irAPaso(1); });
+
+    modal.querySelectorAll('.mat-tab').forEach(function (b) {
+      b.addEventListener('click', function () { activarMetodo(b.dataset.metodo); });
+    });
+
+    var temporizadorCopia = null;
+    el('matCopiar').addEventListener('click', function () {
+      var numero = N.normalizarNumero(datos.contacto.whatsapp).replace(/^51/, '');
+      function listo() {
+        el('matCopiarTexto').textContent = '¡Copiado!';
+        clearTimeout(temporizadorCopia);
+        temporizadorCopia = setTimeout(function () { el('matCopiarTexto').textContent = 'Copiar'; }, 2500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(numero).then(listo).catch(function () { copiarFallback(numero); listo(); });
+      } else { copiarFallback(numero); listo(); }
+    });
+
+    poblarGrados();
+  }
+
+  window.PiApp.modulos.push(iniciarMatricula);
+
   // --- Menú móvil (abre/cierra y se cierra al tocar un enlace) -----------
 
   function iniciarMenuMovil() {
@@ -931,7 +1162,7 @@
   // Sin esto, en celular el fondo se desplaza detrás del modal al hacer
   // scroll dentro de él (scroll chaining), y el usuario pierde su posición.
   function iniciarBloqueoScrollModales() {
-    var modales = ['enrollModal', 'paymentModal', 'modalComunidad']
+    var modales = ['enrollModal', 'paymentModal', 'modalMatricula', 'modalComunidad']
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
     if (!modales.length) return;
@@ -1117,7 +1348,15 @@
       document.dispatchEvent(new CustomEvent('pi:flyerCerrado'));
     }
 
-    setTimeout(abrir, DEMORA);
+    // Si justo está abierta la matrícula, el flyer espera a que la cierren:
+    // no debe taparle ni quedar escondido debajo del formulario.
+    function abrirCuandoPueda() {
+      var matricula = document.getElementById('modalMatricula');
+      if (matricula && !matricula.classList.contains('hidden')) { setTimeout(abrirCuandoPueda, 3000); return; }
+      abrir();
+    }
+
+    setTimeout(abrirCuandoPueda, DEMORA);
 
     // Con la ✕ descansa un día; si entró al grupo, ya no hay nada que
     // pedirle en un buen rato.

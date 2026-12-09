@@ -100,3 +100,53 @@ test('validarDatos reporta un whatsapp demasiado corto', () => {
 test('validarDatos ya no exige precio (los precios viven en index.html)', () => {
   assert.deepStrictEqual(N.validarDatos({ contacto: { whatsapp: '51934894501' } }), []);
 });
+
+test('opcionesPago: antes del 28 de diciembre ofrece pronto pago y 2 cuotas', () => {
+  const o = N.opcionesPago('kids', new Date('2026-12-09T12:00:00-05:00'));
+  assert.deepStrictEqual(o.map((x) => [x.id, x.monto]), [['pronto', 135], ['cuotas', 90]]);
+});
+
+test('opcionesPago: el pronto pago vale hasta las 11:59 p. m. del 28 y deja de existir después', () => {
+  const dentro = N.opcionesPago('escolar', new Date('2026-12-28T23:58:00-05:00'));
+  assert.strictEqual(dentro[0].id, 'pronto');
+  const fuera = N.opcionesPago('escolar', new Date('2026-12-29T00:01:00-05:00'));
+  assert.deepStrictEqual(fuera.map((x) => [x.id, x.monto]), [['regular', 225], ['cuotas', 115]]);
+});
+
+test('opcionesPago: desde el 11 de enero se paga por semanas restantes, sin cuotas', () => {
+  const casos = [
+    ['2027-01-11T08:00:00-05:00', [160, 200, 240]],
+    ['2027-01-20T08:00:00-05:00', [140 + 0, 175, 210]],
+    ['2027-01-27T08:00:00-05:00', [120, 150, 180]],
+    ['2027-02-03T08:00:00-05:00', [100, 125, 150]],
+  ];
+  casos.forEach(([fecha, montos]) => {
+    ['kids', 'escolar', 'preformativo'].forEach((aula, i) => {
+      const o = N.opcionesPago(aula, new Date(fecha));
+      assert.strictEqual(o.length, 1);
+      assert.strictEqual(o[0].id, 'semanas');
+      assert.strictEqual(o[0].monto, montos[i], `${aula} ${fecha}`);
+    });
+  });
+});
+
+test('opcionesPago: después del 5 de febrero no hay formas de pago y un aula desconocida tampoco', () => {
+  assert.deepStrictEqual(N.opcionesPago('kids', new Date('2027-02-06T00:30:00-05:00')), []);
+  assert.deepStrictEqual(N.opcionesPago('otra', new Date('2026-12-09T12:00:00-05:00')), []);
+});
+
+test('opcionesPago: el Pre-Verano gratis solo se menciona en Escolar y Pre-Formativo con pronto pago', () => {
+  const hoy = new Date('2026-12-09T12:00:00-05:00');
+  assert.ok(!/Pre-Verano/.test(N.opcionesPago('kids', hoy)[0].detalle));
+  assert.ok(/Pre-Verano/.test(N.opcionesPago('escolar', hoy)[0].detalle));
+  assert.ok(/Pre-Verano/.test(N.opcionesPago('preformativo', hoy)[0].detalle));
+});
+
+test('mensajeMatricula lleva los datos y termina con el código (W8)', () => {
+  const m = N.mensajeMatricula({
+    alumno: 'Carlos Mendoza', aula: 'Ciclo Kids', grado: '5.° de primaria', apoderado: 'Rosa Ríos',
+    telefono: '912345678', forma: 'Pronto pago (pago único)', monto: 135, metodo: 'Yape',
+  });
+  ['Carlos Mendoza', 'Ciclo Kids', '5.° de primaria', 'Rosa Ríos', '912345678', 'S/ 135', 'Yape'].forEach((t) => assert.ok(m.includes(t), t));
+  assert.ok(/\(W8\)$/.test(m));
+});
