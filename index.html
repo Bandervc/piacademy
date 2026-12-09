@@ -40,7 +40,12 @@
     <meta property="og:url" content="https://profemanu.vercel.app/">
     <meta property="og:title" content="PiAcademy | Ciclo Verano 2027 · Matemática virtual en vivo">
     <meta property="og:description" content="Clases en vivo por Google Meet del 4 de enero al 5 de marzo de 2027. Aulas para primaria y secundaria, y Pre-Verano Sabatino desde el 12 de diciembre.">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://profemanu.vercel.app/og-imagen.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PiAcademy · Ciclo Verano 2027: matemática virtual en vivo, del 4 de enero al 5 de marzo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://profemanu.vercel.app/og-imagen.jpg">
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"EducationalOrganization","name":"PiAcademy","url":"https://profemanu.vercel.app/","telephone":"+51934894501","description":"Matemática virtual en vivo. Ciclo Verano 2027."}
     </script>
@@ -376,6 +381,21 @@
                 <p class="text-slate-600 text-base mt-3">Hay un aula para cada grado. Todas tienen clases en vivo por Google Meet de 9:00 a 12:10, grabaciones y material por Google Classroom.</p>
             </div>
 
+            <!-- Cuenta regresiva del pronto pago. La fecha real va aquí, con su zona
+                 horaria (Lima, UTC-5). El texto de abajo es el que leen Google y Meta;
+                 app.js solo agrega la cuenta regresiva encima y, al vencer, marca el
+                 pronto pago como terminado. -->
+            <div id="bloqueContador" data-limite="2026-12-28T23:59:00-05:00"
+                 class="max-w-2xl mx-auto mb-12 text-center bg-amber-50 border border-amber-200 rounded-2xl px-5 py-4">
+                <p class="text-sm font-bold text-slate-900"><i class="fa-regular fa-clock text-brand-amber" aria-hidden="true"></i> Pronto pago hasta el 28 de diciembre, 11:59 p. m. (hora de Lima)</p>
+                <p id="contadorRestante" class="hidden mt-2 text-sm text-slate-700">
+                    Quedan <strong id="cd-days" class="text-brand-purple"></strong> días,
+                    <strong id="cd-hours" class="text-brand-purple"></strong> h,
+                    <strong id="cd-mins" class="text-brand-purple"></strong> min y
+                    <strong id="cd-secs" class="text-brand-purple"></strong> s.
+                </p>
+            </div>
+
             <div class="grid lg:grid-cols-3 gap-8">
 
                 <!-- Aula 01 -->
@@ -392,7 +412,7 @@
 
                     <div class="mt-6 mb-6 border-t border-slate-200 pt-5 space-y-3">
                         <p class="text-sm text-slate-600">Precio regular: <strong class="text-slate-900 text-base">S/ 180</strong></p>
-                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                        <div data-pronto-pago class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
                             <p class="text-xs font-bold uppercase text-amber-700">Pronto pago</p>
                             <p class="text-3xl font-black text-slate-900">S/ 135</p>
                             <p class="text-xs text-emerald-700 font-bold">Ahorras S/ 45</p>
@@ -420,7 +440,7 @@
 
                     <div class="mt-6 mb-6 border-t border-slate-200 pt-5 space-y-3">
                         <p class="text-sm text-slate-600">Precio regular: <strong class="text-slate-900 text-base">S/ 225</strong></p>
-                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                        <div data-pronto-pago class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
                             <p class="text-xs font-bold uppercase text-amber-700">Pronto pago</p>
                             <p class="text-3xl font-black text-slate-900">S/ 170</p>
                             <p class="text-xs text-emerald-700 font-bold">Ahorras S/ 55</p>
@@ -448,7 +468,7 @@
 
                     <div class="mt-6 mb-6 border-t border-slate-200 pt-5 space-y-3">
                         <p class="text-sm text-slate-600">Precio regular: <strong class="text-slate-900 text-base">S/ 270</strong></p>
-                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                        <div data-pronto-pago class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
                             <p class="text-xs font-bold uppercase text-amber-700">Pronto pago</p>
                             <p class="text-3xl font-black text-slate-900">S/ 200</p>
                             <p class="text-xs text-emerald-700 font-bold">Ahorras S/ 70</p>

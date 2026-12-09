@@ -139,44 +139,56 @@
     modulos: [],
   };
 
-  // --- Cuenta regresiva real ----------------------------------------------
-
-  function iniciarContador(datos) {
+  // --- Cuenta regresiva del pronto pago ------------------------------------
+  // La fecha límite vive en index.html (data-limite="2026-12-28T23:59:00-05:00",
+  // 11:59 p. m. hora de Lima). El HTML ya trae el texto con la fecha; este
+  // módulo solo muestra los días, horas, minutos y segundos que faltan. Al
+  // vencer, oculta la cuenta y marca las cajas de pronto pago como terminadas,
+  // para que la página no siga ofreciendo un precio que ya no vale.
+  function iniciarContador() {
     var bloque = document.getElementById('bloqueContador');
-    var vencido = document.getElementById('contadorVencido');
     if (!bloque) return;
-
-    if (!datos.promocion.mostrarContador) { bloque.remove(); return; }
-
+    var limite = bloque.getAttribute('data-limite');
+    var restante = document.getElementById('contadorRestante');
     var campos = {
       dias: document.getElementById('cd-days'),
       horas: document.getElementById('cd-hours'),
       minutos: document.getElementById('cd-mins'),
       segundos: document.getElementById('cd-secs'),
     };
+    if (!limite || !restante || !campos.dias) return;
+
+    var temporizador = null;
 
     function terminar() {
-      bloque.remove();
-      if (vencido) {
-        // Con texto de respaldo: si mensajeVencido falta o queda vacío en
-        // datos.js, antes se mostraba un recuadro vacío en plena portada.
-        vencido.textContent = datos.promocion.mensajeVencido ||
-          '¡Inscripciones abiertas! Escríbenos y te contamos la fecha del próximo grupo.';
-        vencido.classList.remove('hidden');
-      }
+      if (temporizador) clearInterval(temporizador);
+      restante.classList.add('hidden');
+      var texto = bloque.querySelector('p');
+      if (texto) texto.textContent = 'El pronto pago terminó el 28 de diciembre.';
+      bloque.classList.remove('bg-amber-50', 'border-amber-200');
+      bloque.classList.add('bg-slate-100', 'border-slate-200');
+      document.querySelectorAll('[data-pronto-pago]').forEach(function (caja) {
+        caja.classList.add('opacity-60');
+        if (caja.querySelector('.js-pronto-terminado')) return;
+        var etiqueta = document.createElement('p');
+        etiqueta.className = 'js-pronto-terminado mt-2 text-xs font-black uppercase text-rose-700';
+        etiqueta.textContent = 'Terminó el 28 de diciembre';
+        caja.appendChild(etiqueta);
+      });
     }
 
     function actualizar() {
-      var t = N.tiempoRestante(datos.promocion.fechaLimite, new Date());
-      if (t.vencido) { clearInterval(temporizador); terminar(); return; }
-      campos.dias.textContent = N.dosDigitos(t.dias);
+      var t = N.tiempoRestante(limite, new Date());
+      if (t.vencido) { terminar(); return; }
+      campos.dias.textContent = String(t.dias);
       campos.horas.textContent = N.dosDigitos(t.horas);
       campos.minutos.textContent = N.dosDigitos(t.minutos);
       campos.segundos.textContent = N.dosDigitos(t.segundos);
+      restante.classList.remove('hidden');
     }
 
     actualizar();
-    var temporizador = setInterval(actualizar, 1000);
+    if (!N.tiempoRestante(limite, new Date()).vencido) temporizador = setInterval(actualizar, 1000);
   }
 
   window.PiApp.modulos.push(iniciarContador);
