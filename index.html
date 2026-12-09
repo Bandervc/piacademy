@@ -17,6 +17,10 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
+    // El Píxel cuenta un PageView extra cada vez que cambia la URL (anclas como
+    // #faq, pushState o replaceState, que también usa Vercel en las vistas
+    // previas). Esta página no es una app de una sola página: se desactiva.
+    fbq.disablePushState = true;
     fbq('init', '2268623923895732');
     fbq('track', 'PageView');
     </script>
