@@ -163,9 +163,14 @@
     function terminar() {
       if (temporizador) clearInterval(temporizador);
       restante.classList.add('hidden');
-      var texto = bloque.querySelector('p');
-      if (texto) texto.textContent = 'El pronto pago terminó el 28 de diciembre.';
-      bloque.classList.remove('bg-amber-50', 'border-amber-200');
+      var destacado = document.getElementById('destacadoDescuento');
+      if (destacado) destacado.classList.add('hidden');
+      var texto = document.getElementById('textoProntoPago');
+      if (texto) {
+        texto.textContent = 'El pronto pago terminó el 28 de diciembre.';
+        texto.classList.remove('mt-4', 'pt-4', 'border-t', 'border-amber-200');
+      }
+      bloque.classList.remove('bg-amber-50', 'border-amber-300', 'shadow-lg', 'shadow-amber-200/50');
       bloque.classList.add('bg-slate-100', 'border-slate-200');
       document.querySelectorAll('[data-pronto-pago]').forEach(function (caja) {
         caja.classList.add('opacity-60');

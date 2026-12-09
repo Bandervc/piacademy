@@ -386,8 +386,13 @@
                  app.js solo agrega la cuenta regresiva encima y, al vencer, marca el
                  pronto pago como terminado. -->
             <div id="bloqueContador" data-limite="2026-12-28T23:59:00-05:00"
-                 class="max-w-2xl mx-auto mb-12 text-center bg-amber-50 border border-amber-200 rounded-2xl px-5 py-4">
-                <p class="text-sm font-bold text-slate-900"><i class="fa-regular fa-clock text-brand-amber" aria-hidden="true"></i> Pronto pago hasta el 28 de diciembre, 11:59 p. m. (hora de Lima)</p>
+                 class="max-w-3xl mx-auto mb-12 text-center bg-amber-50 border-2 border-amber-300 rounded-3xl px-5 py-6 sm:py-8 shadow-lg shadow-amber-200/50">
+                <div id="destacadoDescuento">
+                    <p class="text-xs sm:text-sm font-black uppercase tracking-widest text-amber-700">Pronto pago</p>
+                    <p class="text-4xl sm:text-6xl font-black text-brand-purple leading-none mt-2 tracking-tight">25 % de descuento</p>
+                    <p class="text-sm sm:text-base font-bold text-slate-800 mt-3">Ahorras S/ 45, S/ 55 o S/ 70 según el aula.</p>
+                </div>
+                <p id="textoProntoPago" class="mt-4 pt-4 border-t border-amber-200 text-sm font-bold text-slate-900"><i class="fa-regular fa-clock text-brand-amber" aria-hidden="true"></i> Pronto pago hasta el 28 de diciembre, 11:59 p. m. (hora de Lima)</p>
                 <p id="contadorRestante" class="hidden mt-2 text-sm text-slate-700">
                     Quedan <strong id="cd-days" class="text-brand-purple"></strong> días,
                     <strong id="cd-hours" class="text-brand-purple"></strong> h,

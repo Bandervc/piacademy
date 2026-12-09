@@ -68,3 +68,10 @@ test('la imagen para compartir existe y esta declarada', () => {
 test('ya no hay burbuja para padres en la portada', () => {
   assert.ok(!/avisoPadres|¿Eres papá o mamá\?|\(W6\)/.test(html));
 });
+
+test('el aviso de pronto pago destaca el 25 % de descuento y el ahorro en soles', () => {
+  const m = html.match(/<div id="destacadoDescuento">([\s\S]*?)<\/div>/);
+  assert.ok(m, 'falta el bloque destacadoDescuento');
+  assert.ok(/25 % de descuento/.test(m[1]));
+  assert.ok(/S\/ 45, S\/ 55 o S\/ 70/.test(m[1]));
+});
