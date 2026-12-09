@@ -18,45 +18,16 @@ test('el numero de whatsapp es el correcto y completo', () => {
   assert.strictEqual(N.normalizarNumero(D.contacto.whatsapp), '51934894501');
 });
 
-test('estan todas las claves de primer nivel', () => {
-  const esperadas = ['marca', 'contacto', 'mensajes', 'promocion', 'precio',
-    'horarios', 'audiencia', 'beneficios', 'cursos', 'test', 'testimonios', 'faq', 'redes'];
-  esperadas.forEach((clave) => assert.ok(clave in D, `falta la clave "${clave}"`));
+test('datos.js solo trae lo que la web lee: contacto y test', () => {
+  assert.deepStrictEqual(Object.keys(D).sort(), ['contacto', 'test']);
 });
 
-test('cada mensaje de whatsapp existe y no esta vacio', () => {
-  const esperados = ['bannerSuperior', 'heroConsulta', 'interesPUCP', 'interesBeca18',
-    'mediosDePago', 'testCompletado', 'botonFlotante', 'footer', 'inscripcion'];
-  esperados.forEach((clave) => {
-    assert.ok(D.mensajes[clave], `falta el mensaje "${clave}"`);
-    assert.ok(D.mensajes[clave].trim().length > 10, `el mensaje "${clave}" es demasiado corto`);
-  });
+test('el test ya no reparte codigos de descuento', () => {
+  assert.ok(!('premios' in D.test), 'quedaron premios en el test');
 });
 
-test('el mensaje del test usa los marcadores de puntaje', () => {
-  assert.match(D.mensajes.testCompletado, /\{aciertos\}/);
-  assert.match(D.mensajes.testCompletado, /\{total\}/);
-});
-
-test('el mensaje de inscripcion usa todos sus marcadores', () => {
-  ['{nombre}', '{telefono}', '{modalidad}', '{turno}', '{origen}'].forEach((marcador) => {
-    assert.ok(D.mensajes.inscripcion.includes(marcador), `falta ${marcador}`);
-  });
-});
-
-test('ningun texto contiene el numero de whatsapp escrito a mano', () => {
-  const serializado = JSON.stringify({ ...D, contacto: {} });
-  assert.ok(!serializado.includes('934894501'),
-    'el número está escrito dentro de algún texto; debe salir solo de contacto.whatsapp');
-});
-
-test('los testimonios de ejemplo estan ocultos', () => {
-  assert.strictEqual(D.testimonios.mostrar, false);
-});
-
-test('la fecha limite de la promocion es una fecha valida', () => {
-  assert.ok(!isNaN(new Date(D.promocion.fechaLimite).getTime()),
-    'promocion.fechaLimite no es una fecha válida');
+test('el tiempo del test es un numero de segundos valido', () => {
+  assert.ok(Number.isInteger(D.test.tiempoSegundos) && D.test.tiempoSegundos > 0);
 });
 
 test('el test diagnostico tiene preguntas con una alternativa correcta valida', () => {
@@ -68,11 +39,16 @@ test('el test diagnostico tiene preguntas con una alternativa correcta valida', 
   });
 });
 
-test('no quedan textos con los errores de escritura corregidos', () => {
+test('ningun texto contiene el numero de whatsapp escrito a mano', () => {
+  const serializado = JSON.stringify({ ...D, contacto: {} });
+  assert.ok(!serializado.includes('934894501'),
+    'el número está escrito dentro de algún texto; debe salir solo de contacto.whatsapp');
+});
+
+test('no quedan textos de la oferta anterior (Ciclo Integral, PUCP, Beca 18)', () => {
   const serializado = JSON.stringify(D);
-  assert.ok(!serializado.includes('Proprobada'), 'quedó el typo "Proprobada"');
-  assert.ok(!serializado.includes('postura o postura'), 'quedó el typo "postura o postura"');
-  assert.ok(!/PI ACADEMY/.test(serializado), 'la marca debe escribirse "PiAcademy"');
+  assert.ok(!/Ciclo Integral|PUCP|Beca 18|Beca18/i.test(serializado),
+    'datos.js todavía menciona la oferta anterior');
 });
 
 test('ningun texto contiene el telefono con un digito de menos', () => {

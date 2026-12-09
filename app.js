@@ -988,6 +988,8 @@
     }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     /* eslint-enable */
 
+    // Sin PageView extra por cambios de URL (anclas, pushState).
+    window.fbq.disablePushState = true;
     window.fbq('init', String(id));
     window.fbq('track', 'PageView');
   }

@@ -72,9 +72,6 @@
     if (whatsapp.length < 9) {
       problemas.push('Falta el número de WhatsApp o está incompleto. Revisa "contacto.whatsapp" en datos.js: debe llevar código de país y solo dígitos, por ejemplo "51934894501".');
     }
-    if (typeof leerRuta(datos, 'precio.promocional') !== 'number') {
-      problemas.push('Falta el precio. Revisa "precio.promocional" en datos.js: debe ser un número sin comillas, por ejemplo 220.');
-    }
     return problemas;
   }
 

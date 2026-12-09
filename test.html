@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test de Nivel | PiAcademy — PUCP & Beca 18</title>
-    <meta name="description" content="Evalúa tu nivel con preguntas tipo examen PUCP y Beca 18. ¡Gana un código de descuento según tus aciertos!">
+    <title>Test de nivel de matemática | PiAcademy</title>
+    <meta name="description" content="Mide tu nivel de matemática con preguntas cronometradas. Gratis. PiAcademy · Ciclo Verano 2027.">
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235B21B6'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' font-weight='bold' fill='white' text-anchor='middle'%3E%CF%80%3C/text%3E%3C/svg%3E">
 
@@ -77,26 +77,26 @@
                     Herramienta Interactiva
                 </p>
                 <h1 class="text-2xl sm:text-3xl font-black text-white">Mide tu nivel en minutos</h1>
-                <p class="text-slate-400 text-sm mt-1">Responde preguntas tipo examen PUCP &amp; Beca 18 y gana un código de descuento.</p>
+                <p class="text-slate-400 text-sm mt-1">Responde preguntas de matemática y mira cuántas aciertas. Es gratis.</p>
             </div>
 
             <!-- Quiz Box -->
             <div class="bg-slate-900 border border-purple-800/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
 
-                <!-- Pantalla de Audiencia: pregunta si es el postulante o su padre/madre -->
+                <!-- Pantalla de Audiencia: pregunta si es el alumno(a) o su padre/madre -->
                 <div id="quizAudiencia" class="text-center py-10 space-y-6">
                     <div class="w-24 h-24 bg-brand-purple/20 border-2 border-brand-purple rounded-full flex items-center justify-center text-5xl mx-auto shadow-lg shadow-purple-900/30">
                         <i class="fa-solid fa-users text-brand-purple" aria-hidden="true"></i>
                     </div>
                     <div>
                         <h2 class="text-2xl font-black text-white mb-2">¿Quién va a rendir el test?</h2>
-                        <p class="text-slate-300 text-sm max-w-md mx-auto">Así te mostramos lo que corresponde: el examen para el postulante, o cómo ayudar si eres su papá o mamá.</p>
+                        <p class="text-slate-300 text-sm max-w-md mx-auto">Así te mostramos lo que corresponde: el test para el alumno(a), o cómo ayudar si eres su papá o mamá.</p>
                     </div>
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <button type="button" id="btnSoyAlumno"
                             class="w-full sm:w-auto bg-brand-amber hover:bg-brand-amberHover text-slate-950 font-black text-base px-8 py-4 rounded-2xl shadow-xl transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-3">
                             <i class="fa-solid fa-graduation-cap text-lg"></i>
-                            <span>Soy el postulante</span>
+                            <span>Soy el alumno(a)</span>
                         </button>
                         <button type="button" id="btnSoyPadre"
                             class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-md transition-all flex items-center justify-center gap-3">
@@ -113,7 +113,7 @@
                     </div>
                     <div>
                         <h2 class="text-2xl font-black text-white mb-2">Este test lo rinde tu hijo(a)</h2>
-                        <p class="text-slate-300 text-sm max-w-md mx-auto">Compártele el enlace para que mida su nivel y desbloquee un código de descuento para el Ciclo Integral. Si prefieres, escríbenos directo por WhatsApp.</p>
+                        <p class="text-slate-300 text-sm max-w-md mx-auto">Compártele el enlace para que mida su nivel. Si prefieres, escríbenos directo por WhatsApp.</p>
                     </div>
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <button type="button" id="btnCompartirHijo"
@@ -121,7 +121,7 @@
                             <i class="fa-brands fa-whatsapp text-lg"></i>
                             <span>Compartir con mi hijo(a)</span>
                         </button>
-                        <a id="btnSolicitarInfoPadre" data-wa="consultaPadres"
+                        <a id="btnSolicitarInfoPadre" href="https://wa.me/51934894501?text=Hola%2C%20soy%20pap%C3%A1%2Fmam%C3%A1%20y%20quiero%20info%20del%20ciclo%20de%20verano%20(W6)" target="_blank" rel="noopener"
                            class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base px-8 py-4 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-3">
                             <i class="fa-solid fa-comments text-lg"></i>
                             <span>Solicitar información</span>
@@ -139,7 +139,7 @@
                     </div>
                     <div>
                         <h2 class="text-2xl font-black text-white mb-2">¿Listo para el desafío?</h2>
-                        <p class="text-slate-300 text-sm max-w-md mx-auto">Responde las preguntas tipo examen PUCP y Beca 18. Al terminar podrás desbloquear un código de descuento según tus aciertos.</p>
+                        <p class="text-slate-300 text-sm max-w-md mx-auto">Responde las preguntas de matemática. Al terminar verás cuántas aciertaste.</p>
                     </div>
                     <div id="infoTest" class="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-slate-400">
                         <span class="flex items-center gap-1.5"><i class="fa-solid fa-list-check text-purple-400"></i> <span id="totalPreguntas">...</span> preguntas</span>
@@ -162,7 +162,7 @@
                             <i class="fa-solid fa-stopwatch animate-pulse text-amber-400"></i>
                             <span id="quizTimerLabel">00:00:00</span>
                         </div>
-                        <span class="text-amber-400 font-bold text-xs whitespace-nowrap"><i class="fa-solid fa-star mr-1"></i>Tipo PUCP / Beca 18</span>
+                        <span class="text-amber-400 font-bold text-xs whitespace-nowrap"><i class="fa-solid fa-star mr-1"></i>Matemática</span>
                     </div>
 
                     <!-- Barra de progreso del timer -->
@@ -195,25 +195,8 @@
                         de <span id="totalCount" class="text-amber-400 font-bold text-lg">0</span> respuestas correctas.
                     </p>
 
-                    <!-- Premio desbloqueado -->
-                    <div id="quizRewardCard" class="hidden bg-gradient-to-r from-purple-950 to-slate-900 border-2 border-amber-400/60 rounded-2xl p-5 max-w-lg mx-auto shadow-xl space-y-3">
-                        <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-xs font-black uppercase px-3 py-1 rounded-full shadow-sm">
-                            <i class="fa-solid fa-gift"></i> ¡Premio Desbloqueado!
-                        </span>
-                        <p id="quizRewardMsg" class="text-white font-bold text-sm leading-relaxed"></p>
-                        <div class="inline-flex items-center gap-2 bg-slate-950 border border-purple-800 px-5 py-2.5 rounded-xl">
-                            <span class="text-xs text-slate-400 font-medium">Tu código de descuento:</span>
-                            <span id="quizRewardCode" class="text-2xl font-black text-amber-400 tracking-widest"></span>
-                        </div>
-                        <button type="button" id="btnCanjearPremio"
-                            class="w-full bg-brand-amber hover:bg-brand-amberHover text-slate-950 font-black py-3.5 rounded-xl shadow-lg transition-transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 text-sm">
-                            <i class="fa-solid fa-graduation-cap text-base"></i>
-                            <span>Inscribirme con este descuento</span>
-                        </button>
-                    </div>
-
                     <p class="text-xs text-slate-400 bg-slate-800/80 p-4 rounded-xl max-w-lg mx-auto">
-                        ¡El Ciclo Integral de PiAcademy te dará el método de resolución rápida exacto para asegurar tu puntaje máximo!
+                        Cuéntanos tu resultado por WhatsApp y te decimos qué aula del Ciclo Verano 2027 le corresponde.
                     </p>
 
                     <!-- Datos para poder enviar el resultado por WhatsApp -->
@@ -261,17 +244,11 @@
     </footer>
 
 
-    <!-- ===== Modales de inscripcion y pago (copiados de index.html para C-3) ===== -->
-    <!-- Modales de inscripción y pago: el markup vive en modales.js,
-         compartido por index.html y test.html para que no se
-         desincronicen. Se inserta antes de que app.js arranque. -->
-    <div id="modales"></div>
 
     <!-- "Cache-bust" para que el celular no se quede con una versión vieja de datos.js -->
     <script charset="UTF-8">document.write('<script charset="UTF-8" src="datos.js?v=' + Date.now() + '"></scr' + 'ipt>');</script>
     <script charset="UTF-8">document.write('<script charset="UTF-8" src="config.js?v=' + Date.now() + '"></scr' + 'ipt>');</script>
     <script src="nucleo.js" charset="UTF-8"></script>
-    <script src="modales.js" charset="UTF-8"></script>
     <!-- Esta página controla su propio test (abajo); evita que app.js lo duplique. -->
     <script>window.PI_TEST_PROPIO = true;</script>
     <script defer src="app.js" charset="UTF-8"></script>
@@ -351,9 +328,6 @@
             var timerLabel   = document.getElementById('quizTimerLabel');
             var timerBar     = document.getElementById('quizTimerBar');
             var timerProg    = document.getElementById('quizTimerProgress');
-            var rewardCard   = document.getElementById('quizRewardCard');
-            var rewardMsg    = document.getElementById('quizRewardMsg');
-            var rewardCode   = document.getElementById('quizRewardCode');
             var btnAsesoria  = document.getElementById('btnAsesoriaTest');
             var quizAudiencia      = document.getElementById('quizAudiencia');
             var quizPadres         = document.getElementById('quizPadres');
@@ -472,29 +446,12 @@
                 document.getElementById('correctCount').textContent = aciertos;
                 document.getElementById('totalCount').textContent = total;
 
-                var premios = test.premios || [];
-                var premioGanado = null;
-                for (var i = 0; i < premios.length; i++) {
-                    if (aciertos >= premios[i].minAciertos && aciertos <= premios[i].maxAciertos) {
-                        premioGanado = premios[i]; break;
-                    }
-                }
-
-                if (premioGanado && rewardCard) {
-                    rewardCard.classList.remove('hidden');
-                    if (rewardMsg) rewardMsg.textContent = premioGanado.mensaje;
-                    if (rewardCode) rewardCode.textContent = premioGanado.codigo;
-                } else if (rewardCard) {
-                    rewardCard.classList.add('hidden');
-                }
-
                 quizResult.classList.remove('hidden');
             }
 
             function reiniciar() {
                 paso = 0; aciertos = 0; yaRespondida = false;
                 quizResult.classList.add('hidden');
-                if (rewardCard) rewardCard.classList.add('hidden');
                 if (quizDatosError) quizDatosError.classList.add('hidden');
                 if (alumnoNombre) alumnoNombre.classList.remove('border-red-500');
                 if (alumnoCelular) alumnoCelular.classList.remove('border-red-500');
@@ -540,7 +497,7 @@
             if (btnCompartirHijo) {
                 btnCompartirHijo.addEventListener('click', function () {
                     var url = window.location.origin + window.location.pathname;
-                    var msg = '¡Hola! Te comparto este test de nivel de PiAcademy para el examen PUCP y Beca 18. Al terminarlo desbloqueas un código de descuento para el Ciclo Integral: ' + url;
+                    var msg = '¡Hola! Te comparto este test de nivel de matemática de PiAcademy: ' + url;
                     window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank', 'noopener');
                 });
             }
@@ -588,32 +545,8 @@
                         window.PiApp.evento('Lead', { content_name: 'Test de Nivel', content_category: 'Diagnostico' });
                     }
                     if (datos.contacto && datos.contacto.whatsapp) {
-                        var msg = 'Hola, soy ' + nombre + ' (cel. ' + celular + '). Completé el Test de Nivel con ' + aciertos + '/' + total + ' respuestas correctas. Quiero saber más sobre el Ciclo Integral.';
+                        var msg = 'Hola, soy ' + nombre + ' (cel. ' + celular + '). Completé el Test de Nivel con ' + aciertos + '/' + total + ' respuestas correctas. Quiero info del ciclo de verano (W7)';
                         window.open('https://wa.me/' + datos.contacto.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-                    }
-                });
-            }
-
-            // Botón "Inscribirme con este descuento": abre el formulario de
-            // inscripción en ESTA misma página con el código del test ya
-            // cargado y bloqueado (no se puede cambiar ni quitar).
-            var btnCanjear = document.getElementById('btnCanjearPremio');
-            if (btnCanjear) {
-                btnCanjear.addEventListener('click', function () {
-                    var codigo = ((rewardCode && rewardCode.textContent) || '').trim();
-                    if (window.abrirInscripcion) window.abrirInscripcion('Test de Nivel');
-
-                    var input = document.getElementById('discountCode');
-                    var btnApply = document.getElementById('btnApplyCode');
-                    if (codigo && input && btnApply && window.PiApp && window.PiApp.aplicarCodigoDescuento) {
-                        input.value = codigo;
-                        window.PiApp.aplicarCodigoDescuento(codigo);  // vía de confianza: permite soloTest
-                        // Bloquear el campo del código.
-                        input.readOnly = true;
-                        input.classList.add('bg-slate-100', 'cursor-not-allowed', 'text-slate-500');
-                        btnApply.disabled = true;
-                        btnApply.classList.add('opacity-50', 'cursor-not-allowed');
-                        btnApply.innerHTML = '<i class="fa-solid fa-lock"></i> Aplicado';
                     }
                 });
             }

@@ -82,26 +82,21 @@ test('tiempoRestante marca vencido si la fecha es invalida', () => {
 });
 
 test('validarDatos no reporta nada cuando los datos estan completos', () => {
-  const datos = {
-    contacto: { whatsapp: '51934894501' },
-    precio: { normal: 380, promocional: 220 },
-  };
+  const datos = { contacto: { whatsapp: '51934894501' } };
   assert.deepStrictEqual(N.validarDatos(datos), []);
 });
 
 test('validarDatos reporta el whatsapp faltante', () => {
-  const problemas = N.validarDatos({ precio: { normal: 380, promocional: 220 } });
+  const problemas = N.validarDatos({});
   assert.strictEqual(problemas.length, 1);
   assert.match(problemas[0], /whatsapp/i);
 });
 
 test('validarDatos reporta un whatsapp demasiado corto', () => {
-  const datos = { contacto: { whatsapp: '9348945' }, precio: { normal: 380, promocional: 220 } };
+  const datos = { contacto: { whatsapp: '9348945' } };
   assert.match(N.validarDatos(datos)[0], /whatsapp/i);
 });
 
-test('validarDatos reporta el precio faltante', () => {
-  const problemas = N.validarDatos({ contacto: { whatsapp: '51934894501' } });
-  assert.strictEqual(problemas.length, 1);
-  assert.match(problemas[0], /precio/i);
+test('validarDatos ya no exige precio (los precios viven en index.html)', () => {
+  assert.deepStrictEqual(N.validarDatos({ contacto: { whatsapp: '51934894501' } }), []);
 });
