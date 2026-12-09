@@ -4,21 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#5B21B6">
-    <title>PiAcademy | Ciclo Integral PUCP & Beca 18</title>
+    <title>PiAcademy | Ciclo Verano 2027 · Matemática virtual en vivo</title>
 
     <!-- ══════════════════════════════════════════════════════════
-         ✏️ ÚNICO BLOQUE EDITABLE DE ESTE ARCHIVO
-         Es lo que se ve en Google y al compartir el enlace por
-         WhatsApp o Facebook. Tiene que estar aquí (y no en datos.js)
-         porque esos servicios no ejecutan JavaScript.
+         BLOQUE SEO (lo leen Google, WhatsApp, Facebook y Meta:
+         ninguno ejecuta JavaScript, por eso va escrito aquí).
          ══════════════════════════════════════════════════════════ -->
-    <meta name="description" content="Ciclo Integral virtual de preparación para el examen de admisión PUCP y el Examen Nacional de Preselección de Beca 18. Clases en vivo, grabaciones 24/7 y simulacros semanales.">
+    <meta name="description" content="PiAcademy · Ciclo Verano 2027: matemática virtual en vivo del 4 de enero al 5 de marzo. Aulas Kids, Escolar y Pre-Formativo, y Pre-Verano Sabatino desde el 12 de diciembre.">
+    <link rel="canonical" href="https://profemanu.vercel.app/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PiAcademy | Ciclo Integral PUCP &amp; Beca 18">
-    <meta property="og:description" content="Preparación virtual especializada para PUCP y Beca 18. Clases en vivo, simulacros semanales y acompañamiento personalizado.">
-    <meta property="og:image" content="og-imagen.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <!-- ══════════ FIN DEL BLOQUE EDITABLE ══════════ -->
+    <meta property="og:site_name" content="PiAcademy">
+    <meta property="og:locale" content="es_PE">
+    <meta property="og:url" content="https://profemanu.vercel.app/">
+    <meta property="og:title" content="PiAcademy | Ciclo Verano 2027 · Matemática virtual en vivo">
+    <meta property="og:description" content="Clases en vivo por Google Meet del 4 de enero al 5 de marzo de 2027. Aulas para primaria y secundaria, y Pre-Verano Sabatino desde el 12 de diciembre.">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"EducationalOrganization","name":"PiAcademy","url":"https://profemanu.vercel.app/","telephone":"+51934894501","description":"Matemática virtual en vivo. Ciclo Verano 2027."}
+    </script>
+    <!-- ══════════ FIN DEL BLOQUE SEO ══════════ -->
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235B21B6'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' font-weight='bold' fill='white' text-anchor='middle'%3E%CF%80%3C/text%3E%3C/svg%3E">
 
@@ -172,212 +176,168 @@
         }, 1300);
     </script>
 
-    <!-- Announcement Top Banner (se desplaza con la página: en celular el
-         header fijo ocupaba el 19% de la pantalla y quitaba espacio de lectura) -->
+    <!-- Aviso superior (se desplaza con la página) -->
     <div class="bg-brand-navy text-white text-xs md:text-sm py-2 px-4 text-center font-medium flex flex-wrap items-center justify-center gap-2 border-b border-purple-900/40">
         <span class="inline-flex items-center bg-brand-amber text-slate-950 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase">
-            <i class="fa-solid fa-fire mr-1"></i> ¡Inicios Confirmados!
+            Matrículas abiertas
         </span>
-        <span class="hidden sm:inline" data-dato="promocion.avisoBanner"></span>
-        <a data-wa="bannerSuperior" class="underline text-amber-300 font-bold hover:text-white transition-colors min-h-[32px] inline-flex items-center px-1"
-           data-dato="promocion.enlaceBanner"></a>
+        <span class="hidden sm:inline">Ciclo Verano 2027 · Pre-Verano Sabatino desde el sábado 12 de diciembre</span>
+        <a href="#preverano" class="underline text-amber-300 font-bold hover:text-white transition-colors min-h-[32px] inline-flex items-center px-1">Ver Pre-Verano</a>
     </div>
 
-    <!-- Sticky Navigation Container (solo el header queda fijo) -->
+    <!-- Cabecera fija -->
     <div class="sticky top-0 z-40">
-
-        <!-- Navigation Header -->
         <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-                <!-- Brand Logo -->
-                <a href="#" class="flex items-center gap-3 group">
-                    <!-- Hexagon Logo Icon -->
+                <a href="#" class="flex items-center gap-3 group" aria-label="PiAcademy, inicio">
                     <div class="w-11 h-12 bg-gradient-to-br from-brand-purple to-brand-darkPurple rounded-lg flex items-center justify-center shadow-md shadow-purple-900/20 transition-transform group-hover:scale-105">
                         <span class="text-white font-serif font-black text-2xl tracking-tighter">π</span>
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xl md:text-2xl font-black text-brand-purple tracking-tight leading-none uppercase"
-                              data-dato="marca.nombre"></span>
-                        <span class="text-[10px] text-slate-500 tracking-wider font-semibold uppercase"
-                              data-dato="marca.lema"></span>
+                        <span class="text-xl md:text-2xl font-black text-brand-purple tracking-tight leading-none uppercase">PiAcademy</span>
+                        <span class="text-[10px] text-slate-500 tracking-wider font-semibold uppercase">Matemática virtual en vivo</span>
                     </div>
                 </a>
 
-                <!-- Desktop Menu -->
-                <nav class="hidden md:flex items-center gap-8 font-medium text-slate-700 text-sm">
-                    <a href="#beneficios" class="hover:text-brand-purple transition-colors">¿Por qué PiAcademy?</a>
-                    <a href="#audiencia" class="hover:text-brand-purple transition-colors">Dirigido A</a>
-                    <a href="#temario" class="hover:text-brand-purple transition-colors">Cursos</a>
-                    <a href="test.html" target="_blank" rel="noopener" class="hover:text-brand-purple transition-colors">Test de Nivel</a>
-                    <a href="#inversion" class="hover:text-brand-purple transition-colors">Inversión</a>
+                <nav class="hidden md:flex items-center gap-7 font-medium text-slate-700 text-sm" aria-label="Principal">
+                    <a href="#aulas" class="hover:text-brand-purple transition-colors">Aulas</a>
+                    <a href="#preverano" class="hover:text-brand-purple transition-colors">Pre-Verano</a>
+                    <a href="#precios" class="hover:text-brand-purple transition-colors">Precios</a>
+                    <a href="#pagar" class="hover:text-brand-purple transition-colors">Cómo pagar</a>
                     <a href="#faq" class="hover:text-brand-purple transition-colors">Preguntas</a>
                 </nav>
 
-                <!-- CTA Call & Social Button -->
                 <div class="hidden sm:flex items-center gap-3">
-                    <a data-attr="href:redes.comunidadWhatsApp" target="_blank" rel="noopener" title="Únete a mi Comunidad de WhatsApp" aria-label="Únete a mi Comunidad de WhatsApp" class="flex items-center justify-center w-10 h-10 rounded-xl bg-sky-50 hover:bg-sky-500 text-sky-500 hover:text-white transition-colors shrink-0">
+                    <a href="https://chat.whatsapp.com/G7m8weelFg3HSNwIFbKWJ9" target="_blank" rel="noopener" title="Únete a mi Comunidad de WhatsApp" aria-label="Únete a mi Comunidad de WhatsApp" class="flex items-center justify-center w-10 h-10 rounded-xl bg-sky-50 hover:bg-sky-500 text-sky-500 hover:text-white transition-colors shrink-0">
                         <i class="fa-solid fa-users text-lg" aria-hidden="true"></i>
                     </a>
-                    <button onclick="abrirInscripcion('Cabecera')" class="bg-brand-purple hover:bg-brand-darkPurple text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-purple-600/30 transition-all hover:scale-[1.02] active:scale-95 flex items-center gap-2">
-                        <i class="fa-solid fa-graduation-cap"></i> Inscripción
-                    </button>
+                    <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20ciclo%20de%20verano%20(W5)" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-600/30 transition-all hover:scale-[1.02] active:scale-95 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> Escríbenos
+                    </a>
                 </div>
 
-                <!-- Mobile menu button -->
                 <button id="mobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden p-2 -mr-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-700 hover:text-brand-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple rounded-lg">
                     <i class="fa-solid fa-bars text-2xl"></i>
                 </button>
             </div>
 
-            <!-- Mobile Drawer Menu -->
             <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
-                <a href="#beneficios" class="block py-2 text-slate-700 font-medium border-b border-slate-100">¿Por qué PiAcademy?</a>
-                <a href="#audiencia" class="block py-2 text-slate-700 font-medium border-b border-slate-100">Dirigido A (PUCP & Beca 18)</a>
-                <a href="#temario" class="block py-2 text-slate-700 font-medium border-b border-slate-100">Plan de Cursos</a>
-                <a href="test.html" target="_blank" rel="noopener" class="block py-2 text-slate-700 font-medium border-b border-slate-100">Test Diagnóstico</a>
-                <a href="#inversion" class="block py-2 text-slate-700 font-medium border-b border-slate-100">Inversión y Horarios</a>
-                <a href="#faq" class="block py-2 text-slate-700 font-medium border-b border-slate-100">Preguntas Frecuentes</a>
+                <a href="#aulas" class="block py-2 text-slate-700 font-medium border-b border-slate-100">Aulas</a>
+                <a href="#preverano" class="block py-2 text-slate-700 font-medium border-b border-slate-100">Pre-Verano Sabatino</a>
+                <a href="#precios" class="block py-2 text-slate-700 font-medium border-b border-slate-100">Precios y fechas</a>
+                <a href="#pagar" class="block py-2 text-slate-700 font-medium border-b border-slate-100">Cómo pagar</a>
+                <a href="#faq" class="block py-2 text-slate-700 font-medium border-b border-slate-100">Preguntas frecuentes</a>
                 <div class="pt-2 flex flex-col gap-2">
-                    <a data-attr="href:redes.comunidadWhatsApp" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-sky-50 text-sky-700 font-bold min-h-[44px] py-2.5 rounded-xl text-sm border border-sky-200">
+                    <a href="https://chat.whatsapp.com/G7m8weelFg3HSNwIFbKWJ9" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-sky-50 text-sky-700 font-bold min-h-[44px] py-2.5 rounded-xl text-sm border border-sky-200">
                         <i class="fa-solid fa-users" aria-hidden="true"></i> Únete a mi Comunidad
                     </a>
-                    <a data-attr="href:contacto.enlaceTelefono" class="flex items-center justify-center gap-2 bg-slate-100 text-slate-800 font-semibold min-h-[44px] py-2.5 rounded-xl text-sm">
-                        <i class="fa-solid fa-phone text-brand-purple" aria-hidden="true"></i> Llamar al <span data-dato="contacto.telefonoVisible"></span>
+                    <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20ciclo%20de%20verano%20(W5)" target="_blank" rel="noopener" class="bg-emerald-600 text-white font-bold min-h-[48px] py-3 rounded-xl text-center shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> Escríbenos al +51 934 894 501
                     </a>
-                    <button onclick="abrirInscripcion('Menú móvil')" class="bg-brand-purple text-white font-bold min-h-[48px] py-3 rounded-xl text-center shadow-md">
-                        ¡Inscribirme Ahora!
-                    </button>
                 </div>
             </div>
         </header>
     </div>
 
-    <!-- Hero Section -->
+    <main>
+
+    <!-- Portada -->
     <section class="relative overflow-hidden gradient-purple-bg text-white pt-12 pb-20 lg:pt-20 lg:pb-28">
-        <!-- Background decorative elements -->
         <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left Column Text Content -->
+
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-amber-300">
-                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                        Aprende con especialistas en ingreso directo
+                        <span class="w-2 h-2 rounded-full bg-amber-400" aria-hidden="true"></span>
+                        PiAcademy · Ciclo Verano 2027
                     </div>
 
-                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight uppercase">
-                        Asegura tu Ingreso a la <span class="text-amber-400 underline decoration-amber-400/50">PUCP</span> y tu Beca en <span class="text-amber-400 underline decoration-amber-400/50">Beca 18</span>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                        Matemática virtual <span class="text-amber-400">en vivo</span> para tu verano
                     </h1>
 
                     <p class="text-slate-200 text-base sm:text-lg font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Prepara tu camino al éxito con nuestro exclusivo <strong class="text-white font-bold">Ciclo Integral</strong>. La metodología virtual más sólida de Perú con clases en vivo, simulacros tipo examen real y acompañamiento personalizado continuo.
+                        Del <strong class="text-white font-bold">4 de enero al 5 de marzo de 2027</strong>, clases en vivo por Google Meet de 9:00 a 12:10. Todas las clases quedan grabadas y el material llega por Google Classroom.
                     </p>
 
-                    <!-- Key Badges -->
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs sm:text-sm font-medium">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs sm:text-sm font-medium">
                         <div class="bg-white/10 backdrop-blur-sm p-3 rounded-xl border border-white/10 flex items-center gap-2">
-                            <i class="fa-solid fa-video text-amber-400 text-lg"></i>
-                            <span>Clases En Vivo + Grabadas 24/7</span>
+                            <i class="fa-solid fa-video text-amber-400 text-lg" aria-hidden="true"></i>
+                            <span>Clases en vivo por Google Meet</span>
                         </div>
                         <div class="bg-white/10 backdrop-blur-sm p-3 rounded-xl border border-white/10 flex items-center gap-2">
-                            <i class="fa-solid fa-file-pen text-amber-400 text-lg"></i>
-                            <span>Simulacros Semanales con Calificación</span>
+                            <i class="fa-solid fa-photo-film text-amber-400 text-lg" aria-hidden="true"></i>
+                            <span>Todas las clases grabadas</span>
                         </div>
-                        <div class="bg-white/10 backdrop-blur-sm p-3 rounded-xl border border-white/10 flex items-center gap-2 col-span-2 sm:col-span-1">
-                            <i class="fa-solid fa-user-graduate text-amber-400 text-lg"></i>
-                            <span>Exclusivo PUCP & Beca 18</span>
+                        <div class="bg-white/10 backdrop-blur-sm p-3 rounded-xl border border-white/10 flex items-center gap-2">
+                            <i class="fa-solid fa-folder-open text-amber-400 text-lg" aria-hidden="true"></i>
+                            <span>Material por Google Classroom</span>
                         </div>
                     </div>
 
-                    <!-- CTA Buttons -->
                     <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <button onclick="abrirInscripcion('Botón principal')" class="w-full sm:w-auto bg-brand-amber hover:bg-brand-amberHover text-slate-950 font-black text-base px-8 py-4 rounded-xl shadow-xl shadow-amber-500/20 transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-3 pulse-subtle">
-                            <i class="fa-solid fa-bolt text-lg"></i>
-                            <span>INSCRIBIRME AL CICLO INTEGRAL</span>
-                        </button>
-
-                        <a data-wa="heroConsulta" target="_blank" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-6 py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3">
-                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <a href="#aulas" class="w-full sm:w-auto bg-brand-amber hover:bg-brand-amberHover text-slate-950 font-black text-base px-8 py-4 rounded-xl shadow-xl shadow-amber-500/20 transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-graduation-cap text-lg" aria-hidden="true"></i>
+                            <span>Ver aulas y precios</span>
+                        </a>
+                        <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20ciclo%20de%20verano%20(W5)" target="_blank" rel="noopener" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-6 py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
                             <span>Consultar por WhatsApp</span>
                         </a>
-
-                        <a data-attr="href:redes.comunidadWhatsApp" target="_blank" rel="noopener" class="w-full sm:w-auto bg-sky-500 hover:bg-sky-600 text-white font-bold text-base px-6 py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3">
-                            <i class="fa-solid fa-users text-xl"></i>
+                        <a href="https://chat.whatsapp.com/G7m8weelFg3HSNwIFbKWJ9" target="_blank" rel="noopener" class="w-full sm:w-auto bg-sky-500 hover:bg-sky-600 text-white font-bold text-base px-6 py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-users text-xl" aria-hidden="true"></i>
                             <span>Únete a mi Comunidad</span>
                         </a>
                     </div>
 
-                    <!-- Direct Phone Info -->
-                    <div class="text-xs text-slate-300 flex items-center justify-center lg:justify-start gap-2 pt-1">
-                        <i class="fa-solid fa-shield-halved text-amber-400"></i>
-                        <span>Asesores disponibles hoy. Llámanos directo al:
-                          <strong class="text-white" data-dato="contacto.telefonoVisible"></strong>
+                    <p class="text-xs text-slate-300 flex items-center justify-center lg:justify-start gap-2 pt-1">
+                        <i class="fa-brands fa-whatsapp text-amber-400" aria-hidden="true"></i>
+                        <span>WhatsApp:
+                            <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20ciclo%20de%20verano%20(W5)" target="_blank" rel="noopener" class="text-white font-bold underline">+51 934 894 501</a>
                         </span>
-                    </div>
+                    </p>
                 </div>
 
-                <!-- Right Column Interactive Hero Card -->
+                <!-- Datos del ciclo -->
                 <div class="lg:col-span-5">
-                    <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-purple-200 relative">
-                        <div class="absolute -top-4 -right-4 bg-brand-amber text-slate-950 font-black text-xs px-4 py-2 rounded-full shadow-lg uppercase tracking-wider flex items-center gap-1">
-                            <i class="fa-solid fa-crown"></i> 100% Exclusivo
+                    <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-purple-200">
+                        <div class="text-center pb-5 border-b border-slate-100">
+                            <span class="text-brand-purple font-black text-xs tracking-wider uppercase bg-purple-50 px-3 py-1 rounded-full">Datos del ciclo</span>
+                            <h2 class="text-2xl font-black text-slate-900 mt-2">Ciclo Verano 2027</h2>
+                            <p class="text-slate-500 text-xs mt-1">Matemática virtual en vivo · 3 aulas</p>
                         </div>
 
-                        <div class="text-center pb-6 border-b border-slate-100">
-                            <span class="text-brand-purple font-black text-xs tracking-wider uppercase bg-purple-50 px-3 py-1 rounded-full">Próximo Grupo</span>
-                            <h3 class="text-2xl font-black text-slate-900 mt-2">CICLO INTEGRAL 2026</h3>
-                            <p class="text-slate-500 text-xs mt-1">Preparación Intensiva Especializada PUCP + ENP Beca 18</p>
-                        </div>
-
-                        <!-- Live Countdown Timer -->
-                        <div class="my-6 bg-slate-50 p-4 rounded-2xl border border-slate-200" id="bloqueContador">
-                            <p class="text-xs font-bold text-slate-500 uppercase text-center mb-3">
-                                <i class="fa-regular fa-clock text-brand-purple mr-1"></i> <span data-dato="promocion.textoContador"></span>
-                            </p>
-                            <div class="grid grid-cols-4 gap-2 text-center" id="countdown">
-                                <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-100">
-                                    <span id="cd-days" class="block text-2xl font-black text-brand-purple">03</span>
-                                    <span class="text-[10px] text-slate-400 font-semibold uppercase">Días</span>
-                                </div>
-                                <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-100">
-                                    <span id="cd-hours" class="block text-2xl font-black text-brand-purple">14</span>
-                                    <span class="text-[10px] text-slate-400 font-semibold uppercase">Horas</span>
-                                </div>
-                                <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-100">
-                                    <span id="cd-mins" class="block text-2xl font-black text-brand-purple">28</span>
-                                    <span class="text-[10px] text-slate-400 font-semibold uppercase">Min</span>
-                                </div>
-                                <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-100">
-                                    <span id="cd-secs" class="block text-2xl font-black text-brand-purple">45</span>
-                                    <span class="text-[10px] text-slate-400 font-semibold uppercase">Seg</span>
-                                </div>
+                        <dl class="py-5 space-y-3 text-sm text-slate-700">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-regular fa-calendar text-brand-purple mt-1" aria-hidden="true"></i>
+                                <div><dt class="font-bold text-slate-900">Fechas</dt><dd>Del 4 de enero al 5 de marzo de 2027</dd></div>
                             </div>
-                        </div>
-                        <p id="contadorVencido" class="hidden my-6 text-center text-sm font-bold text-brand-purple bg-purple-50 border border-purple-200 p-4 rounded-2xl"></p>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-layer-group text-brand-purple mt-1" aria-hidden="true"></i>
+                                <div><dt class="font-bold text-slate-900">9 semanas</dt><dd>Semana demo del 4 al 8 de enero + 8 semanas. El temario completo empieza el 11 de enero.</dd></div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-regular fa-clock text-brand-purple mt-1" aria-hidden="true"></i>
+                                <div><dt class="font-bold text-slate-900">Horario</dt><dd>9:00 a 12:10, con receso de 10 minutos</dd></div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-video text-brand-purple mt-1" aria-hidden="true"></i>
+                                <div><dt class="font-bold text-slate-900">Modalidad</dt><dd>En vivo por Google Meet, con clases grabadas y material en Google Classroom</dd></div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-user-check text-brand-purple mt-1" aria-hidden="true"></i>
+                                <div><dt class="font-bold text-slate-900">Matrículas</dt><dd>Hasta el 5 de febrero</dd></div>
+                            </div>
+                        </dl>
 
-                        <!-- Highlights List -->
-                        <ul class="space-y-3 text-sm text-slate-700 font-medium mb-6">
-                            <li class="flex items-start gap-3">
-                                <i class="fa-solid fa-circle-check text-emerald-500 text-lg mt-0.5"></i>
-                                <span><strong>Plataforma 24/7:</strong> Grabaciones e insumos teóricos inmediatamente post-clase.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i class="fa-solid fa-circle-check text-emerald-500 text-lg mt-0.5"></i>
-                                <span><strong>Simulacros Tipo PUCP & PRONABEC:</strong> Banco de preguntas con solucionario detallado.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i class="fa-solid fa-circle-check text-emerald-500 text-lg mt-0.5"></i>
-                                <span><strong>Tutoría y Control de Asistencia:</strong> Monitoreo de progreso académico.</span>
-                            </li>
-                        </ul>
-
-                        <button onclick="abrirInscripcion('Tarjeta de inicio')" class="w-full bg-brand-purple hover:bg-brand-darkPurple text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
-                            <span>Asegurar mi Vacante Ahora</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
+                        <a href="#preverano" class="block bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm hover:bg-amber-100 transition-colors">
+                            <span class="block font-black text-slate-900"><i class="fa-solid fa-calendar-day text-brand-amber mr-1" aria-hidden="true"></i> Pre-Verano Sabatino</span>
+                            <span class="block text-slate-700 mt-1">Empieza el sábado 12 de diciembre. 1.° a 5.° de secundaria.</span>
+                            <span class="block text-brand-purple font-bold text-xs mt-2">Ver fechas y precio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </a>
                     </div>
                 </div>
 
@@ -385,423 +345,373 @@
         </div>
     </section>
 
-    <!-- Section: Targeted Audience (PUCP & Beca 18) -->
-    <section id="audiencia" class="py-16 sm:py-24 bg-white scroll-mt-24">
+    <!-- Aulas -->
+    <section id="aulas" class="py-16 sm:py-24 bg-white scroll-mt-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-brand-purple font-bold text-xs tracking-widest uppercase bg-purple-100 px-3 py-1 rounded-full">
-                    Enfoque Totalmente Especializado
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-                    ¿A quién está dirigido el Ciclo Integral de PiAcademy?
-                </h2>
-                <p class="text-slate-600 text-base mt-3">
-                    Nuestro plan de estudios está estructurado quirúrgicamente para dominar las exigencias tanto del Examen de Admisión PUCP como de la evaluación nacional Beca 18.
-                </p>
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-brand-purple font-bold text-xs tracking-widest uppercase bg-purple-100 px-3 py-1 rounded-full">Ciclo Verano 2027</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">Elige el aula de tu hijo(a)</h2>
+                <p class="text-slate-600 text-base mt-3">Hay un aula para cada grado. Todas tienen clases en vivo por Google Meet de 9:00 a 12:10, grabaciones y material por Google Classroom.</p>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8" data-lista="audiencia">
-              <template>
-                <div class="bg-slate-50 border-2 border-purple-100 rounded-3xl p-8 hover:border-brand-purple transition-all shadow-sm hover:shadow-xl relative overflow-hidden group" data-campo-attr="data-acento:acento">
-                  <div class="absolute top-0 right-0 w-32 h-32 bg-purple-200/40 rounded-full blur-2xl group-hover:scale-150 transition-transform js-acento-blur"></div>
-                  <div class="flex items-center gap-4 mb-6">
-                    <div class="w-14 h-14 bg-brand-purple text-white rounded-2xl flex items-center justify-center text-2xl font-bold shadow-md js-acento-icono">
-                      <i data-campo-attr="class:icono" aria-hidden="true"></i>
-                    </div>
-                    <div>
-                      <span class="text-xs font-bold text-brand-purple uppercase tracking-wider js-acento-etiqueta" data-campo="etiqueta"></span>
-                      <h3 class="text-2xl font-black text-slate-900" data-campo="titulo"></h3>
-                    </div>
-                  </div>
-                  <p class="text-slate-600 text-sm mb-6 leading-relaxed" data-campo-html="descripcion"></p>
-                  <div class="space-y-3 border-t border-slate-200 pt-6">
-                    <h4 class="font-bold text-sm uppercase text-brand-purple">Énfasis del Aprendizaje:</h4>
-                    <div data-campo-lista="puntos" class="space-y-3">
-                      <template>
-                        <div class="flex items-start gap-3 text-sm text-slate-700">
-                          <i class="fa-solid fa-check text-amber-500 font-bold mt-1" aria-hidden="true"></i>
-                          <span data-campo-texto></span>
+            <div class="grid lg:grid-cols-3 gap-8">
+
+                <!-- Aula 01 -->
+                <article class="flex flex-col bg-slate-50 border-2 border-purple-100 rounded-3xl p-7 hover:border-brand-purple transition-all shadow-sm hover:shadow-xl">
+                    <span class="text-xs font-bold text-brand-purple uppercase tracking-wider">Aula 01</span>
+                    <h3 class="text-2xl font-black text-slate-900 mt-1">Ciclo Kids</h3>
+                    <p class="text-sm font-semibold text-slate-700 mt-1">4.° a 6.° de primaria</p>
+
+                    <ul class="mt-5 space-y-2 text-sm text-slate-700">
+                        <li class="flex items-start gap-2"><i class="fa-regular fa-calendar-check text-brand-purple mt-1" aria-hidden="true"></i><span>Lunes, martes, jueves y viernes (miércoles sin clase)</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-pen-to-square text-brand-purple mt-1" aria-hidden="true"></i><span>Examen los sábados</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-regular fa-clock text-brand-purple mt-1" aria-hidden="true"></i><span>9:00 a 12:10</span></li>
+                    </ul>
+
+                    <div class="mt-6 mb-6 border-t border-slate-200 pt-5 space-y-3">
+                        <p class="text-sm text-slate-600">Precio regular: <strong class="text-slate-900 text-base">S/ 180</strong></p>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                            <p class="text-xs font-bold uppercase text-amber-700">Pronto pago</p>
+                            <p class="text-3xl font-black text-slate-900">S/ 135</p>
+                            <p class="text-xs text-emerald-700 font-bold">Ahorras S/ 45</p>
+                            <p class="text-xs text-slate-600 mt-1">Pago único, hasta el 28 de diciembre.</p>
                         </div>
-                      </template>
+                        <p class="text-sm text-slate-700"><strong>2 cuotas:</strong> S/ 90 + S/ 90, sin recargo.</p>
                     </div>
-                  </div>
-                  <a data-campo-wa="mensaje" data-campo="textoBoton"
-                     class="mt-8 w-full bg-white hover:bg-brand-purple text-brand-purple hover:text-white font-extrabold py-3 rounded-xl border border-purple-300 transition-colors shadow-sm flex items-center justify-center gap-2"></a>
-                </div>
-              </template>
+
+                    <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20Ciclo%20Kids%20de%20verano%20(W1)" target="_blank" rel="noopener" class="mt-auto w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> Consultar por WhatsApp
+                    </a>
+                </article>
+
+                <!-- Aula 02 -->
+                <article class="flex flex-col bg-slate-50 border-2 border-purple-100 rounded-3xl p-7 hover:border-brand-purple transition-all shadow-sm hover:shadow-xl">
+                    <span class="text-xs font-bold text-brand-purple uppercase tracking-wider">Aula 02</span>
+                    <h3 class="text-2xl font-black text-slate-900 mt-1">Mate Cero Escolar</h3>
+                    <p class="text-sm font-semibold text-slate-700 mt-1">1.° a 3.° de secundaria</p>
+
+                    <ul class="mt-5 space-y-2 text-sm text-slate-700">
+                        <li class="flex items-start gap-2"><i class="fa-regular fa-calendar-check text-brand-purple mt-1" aria-hidden="true"></i><span>Lunes a viernes, un curso por día</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-pen-to-square text-brand-purple mt-1" aria-hidden="true"></i><span>Examen los sábados</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-regular fa-clock text-brand-purple mt-1" aria-hidden="true"></i><span>9:00 a 12:10</span></li>
+                    </ul>
+
+                    <div class="mt-6 mb-6 border-t border-slate-200 pt-5 space-y-3">
+                        <p class="text-sm text-slate-600">Precio regular: <strong class="text-slate-900 text-base">S/ 225</strong></p>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                            <p class="text-xs font-bold uppercase text-amber-700">Pronto pago</p>
+                            <p class="text-3xl font-black text-slate-900">S/ 170</p>
+                            <p class="text-xs text-emerald-700 font-bold">Ahorras S/ 55</p>
+                            <p class="text-xs text-slate-600 mt-1">Pago único, hasta el 28 de diciembre.</p>
+                            <p class="text-xs text-slate-800 font-bold mt-2"><i class="fa-solid fa-gift text-brand-amber" aria-hidden="true"></i> Incluye el Pre-Verano Sabatino gratis.</p>
+                        </div>
+                        <p class="text-sm text-slate-700"><strong>2 cuotas:</strong> S/ 115 + S/ 110, sin recargo.</p>
+                    </div>
+
+                    <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20de%20Mate%20Cero%20Escolar%20(W2)" target="_blank" rel="noopener" class="mt-auto w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> Consultar por WhatsApp
+                    </a>
+                </article>
+
+                <!-- Aula 03 -->
+                <article class="flex flex-col bg-slate-50 border-2 border-purple-100 rounded-3xl p-7 hover:border-brand-purple transition-all shadow-sm hover:shadow-xl">
+                    <span class="text-xs font-bold text-brand-purple uppercase tracking-wider">Aula 03</span>
+                    <h3 class="text-2xl font-black text-slate-900 mt-1">Mate Cero Pre-Formativo</h3>
+                    <p class="text-sm font-semibold text-slate-700 mt-1">4.° y 5.° de secundaria y egresados</p>
+
+                    <ul class="mt-5 space-y-2 text-sm text-slate-700">
+                        <li class="flex items-start gap-2"><i class="fa-regular fa-calendar-check text-brand-purple mt-1" aria-hidden="true"></i><span>Lunes a viernes, más sábados de Física y Química</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-regular fa-clock text-brand-purple mt-1" aria-hidden="true"></i><span>9:00 a 12:10</span></li>
+                    </ul>
+
+                    <div class="mt-6 mb-6 border-t border-slate-200 pt-5 space-y-3">
+                        <p class="text-sm text-slate-600">Precio regular: <strong class="text-slate-900 text-base">S/ 270</strong></p>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                            <p class="text-xs font-bold uppercase text-amber-700">Pronto pago</p>
+                            <p class="text-3xl font-black text-slate-900">S/ 200</p>
+                            <p class="text-xs text-emerald-700 font-bold">Ahorras S/ 70</p>
+                            <p class="text-xs text-slate-600 mt-1">Pago único, hasta el 28 de diciembre.</p>
+                            <p class="text-xs text-slate-800 font-bold mt-2"><i class="fa-solid fa-gift text-brand-amber" aria-hidden="true"></i> Incluye el Pre-Verano Sabatino gratis.</p>
+                        </div>
+                        <p class="text-sm text-slate-700"><strong>2 cuotas:</strong> S/ 135 + S/ 135, sin recargo.</p>
+                    </div>
+
+                    <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20Pre-Formativo%20de%20verano%20(W3)" target="_blank" rel="noopener" class="mt-auto w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> Consultar por WhatsApp
+                    </a>
+                </article>
+
             </div>
-        </div>
-    </section>
 
-    <!-- Section: Why Choose PiAcademy (Benefits & Methodology) -->
-    <section id="beneficios" class="py-16 sm:py-24 bg-slate-100 border-y border-slate-200 scroll-mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-brand-purple font-bold text-xs tracking-widest uppercase bg-purple-200/60 px-3 py-1 rounded-full">
-                    Metodología Comprobada
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-                    ¿Por qué PiAcademy es tu mejor alternativa virtual?
-                </h2>
-                <p class="text-slate-600 text-base mt-2">
-                    Ofrecemos una experiencia pedagógica interactiva que reemplaza la memorización por la verdadera comprensión estratégica.
-                </p>
-            </div>
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" data-lista="beneficios">
-              <template>
-                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                  <div class="w-12 h-12 bg-purple-100 text-brand-purple rounded-xl flex items-center justify-center text-xl font-bold mb-5">
-                    <i data-campo-attr="class:icono" aria-hidden="true"></i>
-                  </div>
-                  <h3 class="text-xl font-black text-slate-900 mb-2" data-campo="titulo"></h3>
-                  <p class="text-slate-600 text-sm leading-relaxed" data-campo="texto"></p>
-                </div>
-              </template>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Section: Test de Nivel — acceso a página dedicada -->
-    <section id="diagnostico" class="py-16 bg-gradient-to-br from-brand-navy to-slate-950 text-white scroll-mt-24">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            <span class="text-amber-400 font-bold text-xs tracking-widest uppercase bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
-                Herramienta Interactiva
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-black mt-3" data-dato="textos.testTitulo">Mide tu nivel en minutos</h2>
-            <p class="text-slate-300 text-sm mt-2 max-w-xl mx-auto" data-dato="textos.testSubtitulo">
-                Responde preguntas tipo examen PUCP &amp; Beca 18 y gana un código de descuento según tus aciertos.
+            <p class="text-center text-sm text-slate-500 mt-8 max-w-2xl mx-auto">
+                El pronto pago, las cuotas y los precios por semanas restantes se explican abajo, en <a href="#precios" class="text-brand-purple font-bold underline">Precios y fechas</a>.
             </p>
-
-            <div class="mt-10 bg-slate-900 border border-purple-800/40 rounded-3xl p-8 sm:p-10 shadow-2xl">
-                <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-10 justify-center">
-                    <div class="w-24 h-24 shrink-0 bg-brand-purple/20 border-2 border-brand-purple rounded-full flex items-center justify-center text-5xl shadow-lg shadow-purple-900/20">
-                        <i class="fa-solid fa-brain text-brand-purple" aria-hidden="true"></i>
-                    </div>
-                    <div class="text-left">
-                        <h3 class="text-xl font-black text-white mb-1">¿Listo para el desafío?</h3>
-                        <p class="text-slate-400 text-sm mb-4">Responde preguntas cronometradas, ve qué respuestas eran correctas y desbloquea tu código de descuento.</p>
-                        <div class="flex flex-wrap gap-3 text-xs text-slate-400 mb-6">
-                            <span class="flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
-                                <i class="fa-solid fa-list-check text-purple-400"></i> Preguntas tipo PUCP / Beca 18
-                            </span>
-                            <span class="flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
-                                <i class="fa-solid fa-stopwatch text-amber-400"></i> Test cronometrado
-                            </span>
-                            <span class="flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
-                                <i class="fa-solid fa-gift text-emerald-400"></i> Gana un código de descuento
-                            </span>
-                        </div>
-                        <a href="test.html" target="_blank" rel="noopener"
-                           class="inline-flex items-center gap-3 bg-brand-amber hover:bg-brand-amberHover text-slate-950 font-black text-base px-10 py-4 rounded-2xl shadow-xl transition-all transform hover:-translate-y-1 active:translate-y-0">
-                            <i class="fa-solid fa-bolt text-lg"></i>
-                            <span>ABRIR TEST DE NIVEL</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
+    <!-- Pre-Verano Sabatino -->
+    <section id="preverano" class="py-16 sm:py-24 bg-slate-100 border-y border-slate-200 scroll-mt-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl border-2 border-brand-purple shadow-xl overflow-hidden">
+                <div class="gradient-purple-bg text-white px-6 sm:px-10 py-8 text-center">
+                    <span class="inline-block bg-brand-amber text-slate-950 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full">Empieza el sábado 12 de diciembre</span>
+                    <h2 class="text-3xl sm:text-4xl font-black mt-3 tracking-tight">Pre-Verano Sabatino</h2>
+                    <p class="text-purple-100 mt-2">Full Matemáticas y Física · 1.° a 5.° de secundaria</p>
+                </div>
 
-
-    <!-- Section: Interactive Syllabus / Course Plan -->
-    <section id="temario" class="py-16 sm:py-24 bg-white scroll-mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-brand-purple font-bold text-xs tracking-widest uppercase bg-purple-100 px-3 py-1 rounded-full">
-                    Mallas Curriculares Oficiales
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-                    Estructura de Cursos del Ciclo Integral
-                </h2>
-                <p class="text-slate-600 text-base mt-2">
-                    Abarcamos los pilares fundamentales que determinan el puntaje de ingreso a PUCP y Beca 18.
-                </p>
-            </div>
-
-            <!-- Subject Tabs Header -->
-            <div class="flex flex-wrap items-center justify-center gap-2 mb-8" data-lista="cursos" id="pestanasCursos">
-              <template>
-                <button type="button" data-indice data-campo-attr="data-clave:clave"
-                        class="pestana-curso bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-5 py-3 rounded-xl transition-all">
-                  <i data-campo-attr="class:iconoPestana" aria-hidden="true"></i>
-                  <span data-campo="pestana" class="ml-2"></span>
-                </button>
-              </template>
-            </div>
-
-            <!-- Tab Content Cards -->
-            <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10" data-lista="cursos" id="panelesCursos">
-              <template>
-                <div class="panel-curso hidden" data-campo-attr="data-clave:clave">
-                  <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="grid md:grid-cols-2 gap-8 p-6 sm:p-10">
                     <div>
-                      <span class="text-xs font-bold text-brand-purple uppercase tracking-wider" data-campo="etiqueta"></span>
-                      <h3 class="text-2xl font-black text-slate-900 mt-1 mb-4" data-campo="titulo"></h3>
-                      <p class="text-slate-600 text-sm leading-relaxed mb-6" data-campo="descripcion"></p>
-                      <ul data-campo-lista="temas" class="space-y-2 text-sm text-slate-700 font-medium">
-                        <template>
-                          <li class="flex items-center gap-2">
-                            <i class="fa-solid fa-check text-brand-purple" aria-hidden="true"></i>
-                            <span data-campo-texto></span>
-                          </li>
-                        </template>
-                      </ul>
-                    </div>
-                    <div class="bg-white p-6 rounded-2xl border border-purple-100 shadow-sm space-y-4">
-                      <h4 class="font-bold text-slate-900 text-sm uppercase" data-campo="tituloNota"></h4>
-                      <p class="text-slate-600 text-xs leading-relaxed" data-campo="nota"></p>
-                      <div class="bg-purple-50 p-4 rounded-xl border border-purple-200 text-xs text-brand-purple font-semibold">
-                        <i data-campo-attr="class:iconoDestacado" aria-hidden="true"></i>
-                        <span data-campo="destacado" class="ml-1"></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </template>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section: Investment & Schedules (Ciclo Integral Pricing Card) -->
-    <section id="inversion" class="py-16 sm:py-24 bg-slate-900 text-white relative scroll-mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-amber-400 font-bold text-xs tracking-widest uppercase bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
-                    Planes de Inversión Accesibles
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-black mt-3 tracking-tight">
-                    Invierte en tu Futuro Universitario
-                </h2>
-                <p class="text-slate-300 text-base mt-2">
-                    Accede al plan completo con facilidades de pago y todo el material incluido.
-                </p>
-            </div>
-
-            <!-- Single Unique Course Card - Ciclo Integral -->
-            <div class="max-w-2xl mx-auto">
-                <div class="bg-gradient-to-b from-slate-800 to-slate-900 rounded-3xl border-2 border-brand-purple p-8 sm:p-10 shadow-2xl relative overflow-hidden">
-                    
-                    <!-- Popular Tag -->
-                    <div class="absolute top-0 right-0 bg-brand-amber text-slate-950 font-black text-xs px-5 py-2 rounded-bl-2xl uppercase tracking-wider shadow-md">
-                        <i class="fa-solid fa-star mr-1"></i> Programa Principal
+                        <h3 class="font-black text-slate-900 mb-3">Fechas y horario</h3>
+                        <p class="text-sm text-slate-700 mb-3"><i class="fa-regular fa-clock text-brand-purple" aria-hidden="true"></i> Sábados de 4:00 a 7:00 p. m.</p>
+                        <ul class="grid grid-cols-2 gap-2 text-sm font-bold text-slate-900">
+                            <li class="bg-purple-50 border border-purple-100 rounded-xl px-3 py-2 text-center">Sáb. 12 de diciembre</li>
+                            <li class="bg-purple-50 border border-purple-100 rounded-xl px-3 py-2 text-center">Sáb. 19 de diciembre</li>
+                            <li class="bg-purple-50 border border-purple-100 rounded-xl px-3 py-2 text-center">Sáb. 26 de diciembre</li>
+                            <li class="bg-purple-50 border border-purple-100 rounded-xl px-3 py-2 text-center">Sáb. 2 de enero</li>
+                        </ul>
+                        <p class="text-xs text-slate-500 mt-3">Si algún sábado cae en fiestas, la clase podría pasar al domingo.</p>
                     </div>
 
-                    <div class="text-center pb-8 border-b border-slate-700">
-                        <span class="text-brand-amber font-bold text-xs uppercase tracking-widest bg-amber-400/10 px-3 py-1 rounded-full">Exclusivo PUCP & Beca 18</span>
-                        <h3 class="text-3xl font-black text-white mt-3">CICLO INTEGRAL</h3>
-                        <p class="text-slate-300 text-sm mt-1">Preparación completa teórica y práctica intensiva</p>
-
-                        <!-- Price display -->
-                        <div class="mt-6 flex items-center justify-center gap-3">
-                            <span class="text-slate-400 line-through text-lg font-bold">S/ <span data-dato="precio.normal"></span></span>
-                            <div class="flex items-baseline gap-1">
-                                <span class="text-xs font-bold text-amber-400">S/</span>
-                                <span class="text-5xl font-black text-amber-400" data-dato="precio.promocional"></span>
-                                <span class="text-xs text-slate-300 font-medium">/ <span data-dato="precio.nota"></span></span>
-                            </div>
-                        </div>
-                        <p class="text-xs text-emerald-400 font-bold mt-2">
-                            <i class="fa-solid fa-tags" aria-hidden="true"></i> ¡Ahorras S/ <span id="ahorro"></span> inscribiéndote hoy!
-                        </p>
-                    </div>
-
-                    <!-- Course Inclusion Checklist -->
-                    <div class="py-8 space-y-4 text-sm text-slate-200">
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-amber-400 text-lg mt-0.5"></i>
-                            <span><strong>Clases 100% En Vivo</strong> con interacción docente directa en Zoom HD.</span>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-amber-400 text-lg mt-0.5"></i>
-                            <span><strong>Acceso Ilimitado 24/7</strong> a la plataforma de grabaciones e insumos.</span>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-amber-400 text-lg mt-0.5"></i>
-                            <span><strong>Simulacros Tipo Examen Real</strong> con cuadro de méritos y puntaje detallado.</span>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-amber-400 text-lg mt-0.5"></i>
-                            <span><strong>Materiales Didácticos PDF:</strong> Prácticas resueltas, fórmulas y compendios teóricos.</span>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-amber-400 text-lg mt-0.5"></i>
-                            <span><strong>Tutoría Académica y Orientación:</strong> Seguimiento semanal personalizado.</span>
-                        </div>
-                    </div>
-
-                    <!-- Horarios Info Box -->
-                    <div class="bg-slate-800/90 border border-slate-700 p-4 rounded-2xl mb-8">
-                        <h4 class="text-xs font-bold uppercase text-amber-400 mb-2">
-                            <i class="fa-solid fa-clock mr-1"></i> Turnos Disponibles:
-                        </h4>
-                        <div class="grid grid-cols-2 gap-3 text-xs text-slate-300" data-lista="horarios">
-                          <template>
-                            <div class="js-turno-caja bg-slate-900/80 p-2.5 rounded-xl border border-slate-800" data-campo-attr="data-disponible:disponible">
-                              <span class="font-bold text-white block" data-campo="nombre"></span>
-                              <span data-campo="rango"></span>
-                            </div>
-                          </template>
-                        </div>
-                    </div>
-
-                    <!-- Action Button -->
-                    <button onclick="abrirInscripcion('Plan Ciclo Integral')" class="w-full bg-brand-amber hover:bg-brand-amberHover text-slate-950 font-black text-base py-4 rounded-xl shadow-xl transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
-                        <i class="fa-solid fa-bolt text-lg"></i>
-                        <span>INSCRIBIRME AL CICLO INTEGRAL AHORA</span>
-                    </button>
-
-                    <div class="mt-4 text-center">
-                        <a data-wa="mediosDePago" class="text-xs text-slate-400 hover:text-amber-300 underline font-medium">
-                            ¿Preguntas sobre Yape, Plin o transferencias bancarias? Escríbenos aquí.
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section: Student Testimonials -->
-    <section class="py-16 sm:py-24 bg-white" data-si="testimonios.mostrar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-brand-purple font-bold text-xs tracking-widest uppercase bg-purple-100 px-3 py-1 rounded-full">
-                    Casos de Éxito
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-                    Nuestros Cachimbos y Becarios Opinan
-                </h2>
-                <p class="text-slate-600 text-base mt-2">
-                    Ellos confiaron en la metodología de PiAcademy y hoy ya estudian en la universidad.
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8" data-lista="testimonios.items">
-              <template>
-                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm relative flex flex-col justify-between">
-                  <div>
-                    <div class="flex text-amber-400 text-sm mb-3" aria-hidden="true">
-                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                    </div>
-                    <p class="text-slate-700 text-sm italic mb-6" data-campo="texto"></p>
-                  </div>
-                  <div class="flex items-center gap-3 border-t border-slate-200 pt-4">
-                    <div class="w-10 h-10 bg-brand-purple text-white font-bold rounded-full flex items-center justify-center text-sm" data-campo="iniciales"></div>
                     <div>
-                      <h4 class="font-bold text-slate-900 text-sm" data-campo="nombre"></h4>
-                      <span class="text-xs text-brand-purple font-semibold" data-campo="detalle"></span>
+                        <h3 class="font-black text-slate-900 mb-3">Precio</h3>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"><span>Por sábado</span><strong class="text-slate-900">S/ 20</strong></li>
+                            <li class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"><span>Los 4 sábados</span><strong class="text-slate-900">S/ 50</strong></li>
+                            <li class="flex items-start gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 text-emerald-900"><i class="fa-solid fa-gift mt-1" aria-hidden="true"></i><span><strong>Gratis</strong> si te matriculas en Mate Cero Escolar o Pre-Formativo con pronto pago.</span></li>
+                        </ul>
                     </div>
-                  </div>
                 </div>
-              </template>
+
+                <div class="px-6 sm:px-10 pb-8">
+                    <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20Pre-Verano%20Sabatino%20(W4)" target="_blank" rel="noopener" class="w-full sm:w-auto sm:inline-flex bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> Consultar por el Pre-Verano
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Section: FAQ Accordion -->
+    <!-- Precios y fechas -->
+    <section id="precios" class="py-16 sm:py-24 bg-slate-900 text-white scroll-mt-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-amber-400 font-bold text-xs tracking-widest uppercase bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">Precios y fechas</span>
+                <h2 class="text-3xl sm:text-4xl font-black mt-3 tracking-tight">Cómo funcionan los precios</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6">
+                    <h3 class="font-black text-amber-400 mb-2"><i class="fa-solid fa-tags" aria-hidden="true"></i> Pronto pago</h3>
+                    <p class="text-sm text-slate-200 leading-relaxed">Vale solo con <strong>pago único hasta el 28 de diciembre</strong>. Kids S/ 135, Escolar S/ 170 y Pre-Formativo S/ 200. En Escolar y Pre-Formativo incluye el Pre-Verano Sabatino gratis.</p>
+                </div>
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6">
+                    <h3 class="font-black text-amber-400 mb-2"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> 2 cuotas, sin recargo</h3>
+                    <p class="text-sm text-slate-200 leading-relaxed">Solo para el ciclo completo. La segunda cuota vence el <strong>1 de febrero</strong>. Kids S/ 90 + S/ 90, Escolar S/ 115 + S/ 110 y Pre-Formativo S/ 135 + S/ 135.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h3 class="font-black text-white text-center mb-2">Desde el 11 de enero se paga por semanas restantes</h3>
+                <p class="text-slate-300 text-sm text-center mb-5">Matrículas hasta el 5 de febrero.</p>
+                <div class="overflow-x-auto rounded-2xl border border-slate-700">
+                    <table class="w-full text-sm text-left">
+                        <caption class="sr-only">Precio por semana de inicio y aula</caption>
+                        <thead class="bg-slate-800 text-amber-400 text-xs uppercase tracking-wider">
+                            <tr>
+                                <th scope="col" class="px-2 sm:px-4 py-3">Semana del</th>
+                                <th scope="col" class="px-2 sm:px-4 py-3">Kids</th>
+                                <th scope="col" class="px-2 sm:px-4 py-3">Escolar</th>
+                                <th scope="col" class="px-2 sm:px-4 py-3">Pre-Formativo</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-700 text-slate-100">
+                            <tr><th scope="row" class="px-2 sm:px-4 py-3 font-bold">11 de enero</th><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 160</td><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 200</td><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 240</td></tr>
+                            <tr><th scope="row" class="px-2 sm:px-4 py-3 font-bold">18 de enero</th><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 140</td><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 175</td><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 210</td></tr>
+                            <tr><th scope="row" class="px-2 sm:px-4 py-3 font-bold">25 de enero</th><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 120</td><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 150</td><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 180</td></tr>
+                            <tr><th scope="row" class="px-2 sm:px-4 py-3 font-bold">1 de febrero</th><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 100</td><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 125</td><td class="px-2 sm:px-4 py-3 whitespace-nowrap">S/ 150</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo pagar -->
+    <section id="pagar" class="py-16 sm:py-24 bg-white scroll-mt-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-purple font-bold text-xs tracking-widest uppercase bg-purple-100 px-3 py-1 rounded-full">Matrícula</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">Cómo pagar</h2>
+                <p class="text-slate-600 text-base mt-3">Pagas por Yape o Plin al <strong class="text-slate-900">934 894 501</strong>, a nombre de <strong class="text-slate-900">Bander Var*</strong>.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <ol class="space-y-5 text-sm text-slate-700">
+                    <li class="flex gap-4"><span class="shrink-0 w-9 h-9 rounded-full bg-brand-purple text-white font-black flex items-center justify-center">1</span><span><strong class="text-slate-900">Elige el aula y la forma de pago</strong> (pronto pago, 2 cuotas o por semanas restantes). Si tienes dudas, escríbenos.</span></li>
+                    <li class="flex gap-4"><span class="shrink-0 w-9 h-9 rounded-full bg-brand-purple text-white font-black flex items-center justify-center">2</span><span><strong class="text-slate-900">Paga por Yape o Plin</strong> al 934 894 501.</span></li>
+                    <li class="flex gap-4"><span class="shrink-0 w-9 h-9 rounded-full bg-brand-purple text-white font-black flex items-center justify-center">3</span><span><strong class="text-slate-900">Envíanos por WhatsApp</strong> la captura del pago, el nombre completo del alumno(a) y su grado.</span></li>
+                    <li class="flex gap-4"><span class="shrink-0 w-9 h-9 rounded-full bg-brand-purple text-white font-black flex items-center justify-center">4</span><span><strong class="text-slate-900">Recibes los enlaces</strong> de Google Meet y Google Classroom cuando confirmemos tu pago.</span></li>
+                </ol>
+
+                <div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <figure class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+                            <img src="qr-yape.png" alt="Código QR de Yape de PiAcademy" width="220" height="220" loading="lazy" class="w-full h-auto rounded-xl">
+                            <figcaption class="text-xs font-bold text-slate-700 mt-2">Yape · 934 894 501</figcaption>
+                        </figure>
+                        <figure class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+                            <img src="qr-plin.png" alt="Código QR de Plin de PiAcademy" width="220" height="220" loading="lazy" class="w-full h-auto rounded-xl">
+                            <figcaption class="text-xs font-bold text-slate-700 mt-2">Plin · 934 894 501</figcaption>
+                        </figure>
+                    </div>
+                    <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20ciclo%20de%20verano%20(W5)" target="_blank" rel="noopener" class="mt-5 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> Escribir por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
     <section id="faq" class="py-16 sm:py-24 bg-slate-100 scroll-mt-24">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-16">
-                <span class="text-brand-purple font-bold text-xs tracking-widest uppercase bg-purple-200/60 px-3 py-1 rounded-full">
-                    Resolvemos tus Dudas
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-                    Preguntas Frecuentes
-                </h2>
+            <div class="text-center mb-12">
+                <span class="text-brand-purple font-bold text-xs tracking-widest uppercase bg-purple-200/60 px-3 py-1 rounded-full">Resolvemos tus dudas</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">Preguntas frecuentes</h2>
             </div>
 
-            <div class="space-y-4" data-lista="faq">
-              <template>
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                  <button type="button" class="faq-boton w-full text-left p-5 font-bold text-slate-900 flex justify-between items-center hover:text-brand-purple transition-colors" aria-expanded="false">
-                    <span data-campo="pregunta"></span>
-                    <i class="faq-icono fa-solid fa-plus text-brand-purple" aria-hidden="true"></i>
-                  </button>
-                  <div class="faq-respuesta hidden px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3" data-campo="respuesta"></div>
-                </div>
-              </template>
+            <div class="space-y-4">
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <summary class="cursor-pointer list-none p-5 font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-purple">
+                        <span>¿Cómo son las clases?</span>
+                        <i class="fa-solid fa-plus text-brand-purple group-open:rotate-45 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3">Son en vivo por Google Meet, de 9:00 a 12:10, con un receso de 10 minutos. Todas las clases quedan grabadas y el material llega por Google Classroom.</div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <summary class="cursor-pointer list-none p-5 font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-purple">
+                        <span>¿Cuándo empieza y cuándo termina?</span>
+                        <i class="fa-solid fa-plus text-brand-purple group-open:rotate-45 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3">Del 4 de enero al 5 de marzo de 2027, en 9 semanas: una semana demo del 4 al 8 de enero y 8 semanas más. El temario completo empieza el 11 de enero.</div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <summary class="cursor-pointer list-none p-5 font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-purple">
+                        <span>¿Qué aula le corresponde a mi hijo(a)?</span>
+                        <i class="fa-solid fa-plus text-brand-purple group-open:rotate-45 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3">Aula 01 · Ciclo Kids: 4.° a 6.° de primaria. Aula 02 · Mate Cero Escolar: 1.° a 3.° de secundaria. Aula 03 · Mate Cero Pre-Formativo: 4.° y 5.° de secundaria y egresados.</div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <summary class="cursor-pointer list-none p-5 font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-purple">
+                        <span>¿Cómo me matriculo y cómo pago?</span>
+                        <i class="fa-solid fa-plus text-brand-purple group-open:rotate-45 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3">Pagas por Yape o Plin al 934 894 501 (a nombre de Bander Var*) y nos envías por WhatsApp la captura, el nombre completo del alumno(a) y su grado. Los enlaces de Meet y Classroom se entregan después de confirmar el pago.</div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <summary class="cursor-pointer list-none p-5 font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-purple">
+                        <span>¿Qué es el pronto pago y cómo funcionan las 2 cuotas?</span>
+                        <i class="fa-solid fa-plus text-brand-purple group-open:rotate-45 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3">El pronto pago vale solo con pago único hasta el 28 de diciembre. Las 2 cuotas son sin recargo, solo para el ciclo completo, y la segunda vence el 1 de febrero.</div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <summary class="cursor-pointer list-none p-5 font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-purple">
+                        <span>¿Hasta cuándo puedo matricularme?</span>
+                        <i class="fa-solid fa-plus text-brand-purple group-open:rotate-45 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3">Hasta el 5 de febrero. Desde el 11 de enero se paga por las semanas que quedan; la tabla de arriba muestra el monto de cada semana.</div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <summary class="cursor-pointer list-none p-5 font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-purple">
+                        <span>¿Qué es el Pre-Verano Sabatino?</span>
+                        <i class="fa-solid fa-plus text-brand-purple group-open:rotate-45 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3">Son clases de Matemáticas y Física para 1.° a 5.° de secundaria, los sábados de 4:00 a 7:00 p. m.: 12, 19 y 26 de diciembre y 2 de enero. Cuesta S/ 20 por sábado o S/ 50 los 4 sábados, y es gratis si te matriculas en Escolar o Pre-Formativo con pronto pago.</div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <summary class="cursor-pointer list-none p-5 font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-purple">
+                        <span>¿Qué pasa si falto a una clase?</span>
+                        <i class="fa-solid fa-plus text-brand-purple group-open:rotate-45 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3">Todas las clases quedan grabadas, así que puedes verlas después.</div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <summary class="cursor-pointer list-none p-5 font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-purple">
+                        <span>¿Cómo los contacto?</span>
+                        <i class="fa-solid fa-plus text-brand-purple group-open:rotate-45 transition-transform" aria-hidden="true"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3">Por WhatsApp al <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20ciclo%20de%20verano%20(W5)" target="_blank" rel="noopener" class="text-brand-purple font-bold underline">+51 934 894 501</a>.</div>
+                </details>
             </div>
         </div>
     </section>
 
-    <!-- Footer Section -->
+    </main>
+
+    <!-- Pie de página -->
     <footer class="bg-brand-navy text-white pt-16 pb-12 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-12 gap-8 pb-12 border-b border-slate-800">
-                
-                <!-- Brand Info Column -->
+
                 <div class="md:col-span-5 space-y-4">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-11 bg-gradient-to-br from-brand-purple to-brand-darkPurple rounded-lg flex items-center justify-center shadow-md">
                             <span class="text-white font-serif font-black text-xl">π</span>
                         </div>
-                        <span class="text-2xl font-black tracking-tight uppercase" data-dato="marca.nombre"></span>
+                        <span class="text-2xl font-black tracking-tight uppercase">PiAcademy</span>
                     </div>
-                    <p class="text-slate-400 text-sm leading-relaxed max-w-sm" data-dato="marca.descripcionPie"></p>
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-sm">Matemática virtual en vivo · Ciclo Verano 2027.</p>
 
-                    <!-- Contact Details -->
                     <div class="pt-2 space-y-2 text-sm text-slate-300 font-medium">
                         <p class="flex items-center gap-3">
-                            <i class="fa-solid fa-phone text-brand-amber" aria-hidden="true"></i>
-                            <span>Teléfono / WhatsApp: <a data-attr="href:contacto.enlaceTelefono" class="inline-flex items-center min-h-[44px] hover:text-amber-300 font-bold" data-dato="contacto.telefonoVisible"></a></span>
-                        </p>
-                        <p class="flex items-center gap-3">
-                            <i class="fa-solid fa-envelope text-brand-amber" aria-hidden="true"></i>
-                            <span>Contacto: <span data-dato="contacto.correo"></span></span>
+                            <i class="fa-brands fa-whatsapp text-brand-amber" aria-hidden="true"></i>
+                            <span>WhatsApp: <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20ciclo%20de%20verano%20(W5)" target="_blank" rel="noopener" class="inline-flex items-center min-h-[44px] hover:text-amber-300 font-bold">+51 934 894 501</a></span>
                         </p>
                     </div>
                 </div>
 
-                <!-- Quick Links Column -->
                 <div class="md:col-span-3 space-y-3">
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400">Navegación</h4>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-amber-400">Navegación</h2>
                     <ul class="text-sm text-slate-400">
-                        <li><a href="#beneficios" class="flex items-center min-h-[44px] hover:text-white transition-colors" data-dato="marca.nav1">Metodología PiAcademy</a></li>
-                        <li><a href="#audiencia" class="flex items-center min-h-[44px] hover:text-white transition-colors" data-dato="marca.nav2">Enfoque PUCP & Beca 18</a></li>
-                        <li><a href="#temario" class="flex items-center min-h-[44px] hover:text-white transition-colors" data-dato="marca.nav3">Plan de Cursos</a></li>
-                        <li><a href="#inversion" class="flex items-center min-h-[44px] hover:text-white transition-colors" data-dato="marca.nav4">Ciclo Integral & Inversión</a></li>
-                        <li><a href="#diagnostico" class="flex items-center min-h-[44px] hover:text-white transition-colors" data-dato="marca.nav5">Test de Nivel Gratuito</a></li>
+                        <li><a href="#aulas" class="flex items-center min-h-[44px] hover:text-white transition-colors">Aulas</a></li>
+                        <li><a href="#preverano" class="flex items-center min-h-[44px] hover:text-white transition-colors">Pre-Verano Sabatino</a></li>
+                        <li><a href="#precios" class="flex items-center min-h-[44px] hover:text-white transition-colors">Precios y fechas</a></li>
+                        <li><a href="#pagar" class="flex items-center min-h-[44px] hover:text-white transition-colors">Cómo pagar</a></li>
+                        <li><a href="#faq" class="flex items-center min-h-[44px] hover:text-white transition-colors">Preguntas frecuentes</a></li>
                     </ul>
                 </div>
 
-                <!-- Social Media Networks Column -->
                 <div class="md:col-span-4 space-y-4">
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400">Síguenos en Redes Sociales</h4>
-                    <p class="text-xs text-slate-400">
-                        Únete a nuestras comunidades oficiales para acceder a simulacros gratuitos, clases modelo y tips de estudio diarios.
-                    </p>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-amber-400">Síguenos</h2>
+                    <p class="text-xs text-slate-400">Encuéntranos en redes y únete a la comunidad gratuita de WhatsApp.</p>
 
-                    <!-- Social Icons Row -->
                     <div class="flex items-center gap-3 pt-2">
-                        <!-- Facebook -->
-                        <a data-si="redes.facebook" data-attr="href:redes.facebook" target="_blank" rel="noopener" title="Facebook de PiAcademy" class="w-11 h-11 bg-slate-800 hover:bg-blue-600 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md">
+                        <a href="https://www.facebook.com/profile.php?id=61575697357110" target="_blank" rel="noopener" title="Facebook de PiAcademy" aria-label="Facebook de PiAcademy" class="w-11 h-11 bg-slate-800 hover:bg-blue-600 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md">
                             <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                         </a>
-
-                        <!-- YouTube -->
-                        <a data-si="redes.youtube" data-attr="href:redes.youtube" target="_blank" rel="noopener" title="YouTube de PiAcademy" class="w-11 h-11 bg-slate-800 hover:bg-red-600 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md">
+                        <a href="https://www.youtube.com/@ElProfeManu30/videos" target="_blank" rel="noopener" title="YouTube de PiAcademy" aria-label="YouTube de PiAcademy" class="w-11 h-11 bg-slate-800 hover:bg-red-600 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md">
                             <i class="fa-brands fa-youtube" aria-hidden="true"></i>
                         </a>
-
-                        <!-- TikTok -->
-                        <a data-si="redes.tiktok" data-attr="href:redes.tiktok" target="_blank" rel="noopener" title="TikTok de PiAcademy" class="w-11 h-11 bg-slate-800 hover:bg-slate-950 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md border border-slate-700">
+                        <a href="https://www.tiktok.com/@elprofemanu30" target="_blank" rel="noopener" title="TikTok de PiAcademy" aria-label="TikTok de PiAcademy" class="w-11 h-11 bg-slate-800 hover:bg-slate-950 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md border border-slate-700">
                             <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
                         </a>
-
-                        <!-- Instagram -->
-                        <a data-si="redes.instagram" data-attr="href:redes.instagram" target="_blank" rel="noopener" title="Instagram de PiAcademy" class="w-11 h-11 bg-slate-800 hover:bg-pink-600 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md">
+                        <a href="https://www.instagram.com/piacademy314" target="_blank" rel="noopener" title="Instagram de PiAcademy" aria-label="Instagram de PiAcademy" class="w-11 h-11 bg-slate-800 hover:bg-pink-600 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md">
                             <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                         </a>
-
-                        <!-- WhatsApp Direct -->
-                        <a data-wa="footer" title="WhatsApp PiAcademy" class="w-11 h-11 bg-slate-800 hover:bg-emerald-600 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md">
+                        <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20ciclo%20de%20verano%20(W5)" target="_blank" rel="noopener" title="WhatsApp de PiAcademy" aria-label="WhatsApp de PiAcademy" class="w-11 h-11 bg-slate-800 hover:bg-emerald-600 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md">
                             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                         </a>
-
-                        <!-- Comunidad de WhatsApp -->
-                        <a data-attr="href:redes.comunidadWhatsApp" target="_blank" rel="noopener" title="Únete a la Comunidad de WhatsApp" class="w-11 h-11 bg-slate-800 hover:bg-sky-500 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md">
+                        <a href="https://chat.whatsapp.com/G7m8weelFg3HSNwIFbKWJ9" target="_blank" rel="noopener" title="Únete a la Comunidad de WhatsApp" aria-label="Únete a la Comunidad de WhatsApp" class="w-11 h-11 bg-slate-800 hover:bg-sky-500 text-white rounded-xl flex items-center justify-center text-lg transition-colors shadow-md">
                             <i class="fa-solid fa-users" aria-hidden="true"></i>
                         </a>
                     </div>
@@ -809,41 +719,28 @@
 
             </div>
 
-            <!-- Copyright Notice -->
-            <div class="pt-8 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p>© <span data-dato="marca.anioCopyright"></span> <span data-dato="marca.nombre"></span> Virtual. Todos los derechos reservados.</p>
-                <p class="text-slate-600">Preparación de alto nivel para el Examen de Admisión PUCP y Preselección Beca 18.</p>
+            <div class="pt-8 text-center text-xs text-slate-500">
+                <p>© 2026 PiAcademy. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Floating Sticky Community Button -->
-    <a data-attr="href:redes.comunidadWhatsApp" target="_blank" rel="noopener" aria-label="Únete a mi Comunidad de WhatsApp"
+    <!-- Botón flotante de la comunidad -->
+    <a href="https://chat.whatsapp.com/G7m8weelFg3HSNwIFbKWJ9" target="_blank" rel="noopener" aria-label="Únete a mi Comunidad de WhatsApp"
        class="flotante fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-50 bg-sky-500 hover:bg-sky-600 text-white p-3 sm:p-4 rounded-full shadow-2xl flex items-center border-2 border-white">
         <i class="fa-solid fa-users fa-fw text-xl sm:text-2xl" aria-hidden="true"></i>
         <span class="etiqueta font-bold text-sm">Únete a mi Comunidad</span>
     </a>
 
-    <!-- Floating Sticky WhatsApp Button -->
-    <a data-wa="botonFlotante" aria-label="Escríbenos por WhatsApp"
+    <!-- Botón flotante de WhatsApp (W5) -->
+    <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20ciclo%20de%20verano%20(W5)" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"
        class="flotante fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white p-3 sm:p-4 rounded-full shadow-2xl flex items-center border-2 border-white">
         <i class="fa-brands fa-whatsapp fa-fw text-xl sm:text-2xl" aria-hidden="true"></i>
         <span class="etiqueta font-bold text-sm">¿Consultas? Escríbenos</span>
     </a>
 
-    <!-- ══════════ AVISOS SUGERIDOS ══════════
-         Primero sale el flyer de la comunidad al centro (más abajo) y,
-         al cerrarlo, salen estas tarjetas en la esquina, de a una: primero
-         la de padres de familia y luego la del test de nivel.
-         Nunca salen dos a la vez; la demora, el tiempo en pantalla y el
-         silencio tras cerrarlas los maneja app.js.
-         Va abajo a la izquierda para no chocar con los botones flotantes,
-         que están anclados a la derecha. -->
-
-    <!-- Aviso en la esquina: consulta para padres de familia. A diferencia
-         del aviso del test, este NO se retira solo (así lo pidió el dueño
-         del sitio): se queda hasta que lo cierren con la ✕ o escriban por
-         WhatsApp (ver app.js, definición sin "enPantalla"). -->
+    <!-- Aviso en la esquina: consulta para padres de familia. Se queda hasta
+         que lo cierren con la ✕ o escriban por WhatsApp (ver app.js). -->
     <aside id="avisoPadres" aria-labelledby="avisoPadresTitulo"
            class="aviso-flotante oculto fixed z-40 bottom-4 left-4 right-[4.75rem] sm:right-auto sm:left-6 sm:bottom-6 sm:w-[22rem]">
         <div class="relative bg-white rounded-2xl shadow-2xl shadow-purple-950/25 border border-purple-100 overflow-hidden">
@@ -860,12 +757,12 @@
                 </span>
                 <span class="min-w-0">
                     <span id="avisoPadresTitulo" class="block text-sm font-black text-slate-900 leading-tight">
-                        ¿Eres papá o mamá de un postulante?
+                        ¿Eres papá o mamá?
                     </span>
                     <span class="block text-xs text-slate-600 leading-snug mt-1">
-                        Cuéntanos qué necesita tu hijo(a) y te explicamos el <strong class="text-slate-800">Ciclo Integral</strong>: precios, horarios y metodología, sin compromiso.
+                        Cuéntanos el grado de tu hijo(a) y te decimos qué aula del <strong class="text-slate-800">Ciclo Verano 2027</strong> le corresponde, con precios y fechas.
                     </span>
-                    <a data-wa="consultaPadres" id="avisoPadresCta"
+                    <a href="https://wa.me/51934894501?text=Hola%2C%20quiero%20info%20del%20ciclo%20de%20verano%20(W5)" target="_blank" rel="noopener" id="avisoPadresCta"
                        class="mt-3 inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow-md transition-colors">
                         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                         Conversar por WhatsApp
@@ -875,42 +772,8 @@
         </div>
     </aside>
 
-    <!-- Aviso en la esquina: test de diagnóstico -->
-    <aside id="avisoTest" aria-labelledby="avisoTestTitulo"
-           class="aviso-flotante oculto fixed z-40 bottom-4 left-4 right-[4.75rem] sm:right-auto sm:left-6 sm:bottom-6 sm:w-[22rem]">
-        <div class="relative bg-white rounded-2xl shadow-2xl shadow-purple-950/25 border border-purple-100 overflow-hidden">
-            <div class="h-1 gradient-accent-bg"></div>
-
-            <button type="button" id="avisoTestCerrar" aria-label="Cerrar aviso"
-                    class="absolute top-2.5 right-2.5 z-10 w-7 h-7 rounded-full text-slate-400 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
-            </button>
-
-            <a href="test.html" target="_blank" rel="noopener" id="avisoTestCta"
-               class="flex items-start gap-3 p-4 pr-9 group">
-                <span class="w-11 h-11 shrink-0 gradient-purple-bg text-white rounded-xl flex items-center justify-center text-lg shadow-lg shadow-purple-600/20">
-                    <i class="fa-solid fa-brain" aria-hidden="true"></i>
-                </span>
-                <span class="min-w-0">
-                    <span id="avisoTestTitulo" class="block text-sm font-black text-slate-900 leading-tight">
-                        ¿Sabes en qué nivel estás?
-                    </span>
-                    <span class="block text-xs text-slate-600 leading-snug mt-1">
-                        Rinde tu <strong class="text-slate-800">examen de diagnóstico</strong> y mide tu nivel en minutos. Es gratis y ganas un código de descuento según tus aciertos.
-                    </span>
-                    <span class="mt-3 inline-flex items-center gap-2 bg-brand-amber group-hover:bg-brand-amberHover text-slate-950 text-xs font-black px-3.5 py-2 rounded-xl shadow-md transition-colors">
-                        <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-                        Rendir mi examen
-                    </span>
-                </span>
-            </a>
-        </div>
-    </aside>
-
-    <!-- Flyer de la comunidad: sale al centro apenas carga la portada, una
-         vez al día por persona. Tapa el fondo y solo se cierra con la ✕ (ni
-         el fondo ni Escape lo cierran; es un recordatorio, no un modal de
-         trámite). Mientras está abierto, el aviso del test espera su turno. -->
+    <!-- Flyer de la comunidad: sale al centro una vez al día por persona y
+         solo se cierra con la ✕ (ver app.js). -->
     <div id="modalComunidad" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl relative border border-slate-100 max-h-[95vh] overflow-y-auto overflow-x-hidden"
              role="dialog" aria-modal="true" aria-labelledby="modalComunidadTitulo">
@@ -920,28 +783,26 @@
                 <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
             </button>
 
-            <!-- Cabecera -->
             <div class="relative bg-gradient-to-br from-sky-500 to-sky-700 text-white px-6 pt-8 pb-7 text-center overflow-hidden">
                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full"></div>
                 <div class="absolute -bottom-12 -left-8 w-32 h-32 bg-white/10 rounded-full"></div>
 
                 <div class="relative">
                     <span class="inline-block bg-brand-amber text-slate-950 text-[11px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">
-                        100% Gratis
+                        Gratis
                     </span>
                     <div class="w-16 h-16 bg-white/15 border-2 border-white/40 rounded-2xl flex items-center justify-center text-3xl mx-auto mt-4 mb-3">
                         <i class="fa-solid fa-users" aria-hidden="true"></i>
                     </div>
                     <h2 id="modalComunidadTitulo" class="text-2xl sm:text-3xl font-black leading-tight">
-                        Clases y material gratis cada semana
+                        Únete a la comunidad de PiAcademy
                     </h2>
                     <p class="text-sky-100 text-sm mt-2">
-                        Únete a la comunidad de WhatsApp de <span data-dato="marca.nombre">PiAcademy</span>
+                        Comunidad gratuita de WhatsApp
                     </p>
                 </div>
             </div>
 
-            <!-- Qué recibe -->
             <div class="px-6 py-6">
                 <ul class="space-y-3 text-sm text-slate-700">
                     <li class="flex items-start gap-3">
@@ -950,7 +811,7 @@
                     </li>
                     <li class="flex items-start gap-3">
                         <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5" aria-hidden="true"></i>
-                        <span><strong class="text-slate-900">Simulacros resueltos</strong> tipo examen PUCP y Beca 18.</span>
+                        <span><strong class="text-slate-900">Avisos</strong> del Ciclo Verano 2027 y del Pre-Verano Sabatino.</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5" aria-hidden="true"></i>
@@ -958,7 +819,7 @@
                     </li>
                 </ul>
 
-                <a data-attr="href:redes.comunidadWhatsApp" target="_blank" rel="noopener" id="modalComunidadCta"
+                <a href="https://chat.whatsapp.com/G7m8weelFg3HSNwIFbKWJ9" target="_blank" rel="noopener" id="modalComunidadCta"
                    class="mt-6 w-full bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-4 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-3 text-base transform hover:-translate-y-0.5">
                     <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
                     <span>Unirme a la comunidad</span>
@@ -971,23 +832,13 @@
         </div>
     </div>
 
-    <!-- Modales de inscripción y pago: el markup vive en modales.js,
-         compartido por index.html y test.html para que no se
-         desincronicen. Se inserta antes de que app.js arranque. -->
-    <div id="modales"></div>
-
-    <!-- Datos dinámicos (con "cache-bust" para que el celular no se quede
-         con una versión vieja de datos.js tras guardar en el panel) -->
+    <!-- Datos (cache-bust para que el celular no se quede con un datos.js viejo) -->
     <script charset="UTF-8">document.write('<script charset="UTF-8" src="datos.js?v=' + Date.now() + '"></scr' + 'ipt>');</script>
-    <!-- Core y Lógica -->
     <script charset="UTF-8">document.write('<script charset="UTF-8" src="config.js?v=' + Date.now() + '"></scr' + 'ipt>');</script>
     <script charset="UTF-8" src="nucleo.js"></script>
-    <script charset="UTF-8" src="modales.js"></script>
     <script charset="UTF-8" defer src="app.js"></script>
 
-    <!-- Vercel Web Analytics: cuenta visitas y de dónde vienen.
-         Solo funciona si está activado en el panel de Vercel
-         (proyecto → pestaña Analytics → Enable). -->
+    <!-- Vercel Web Analytics -->
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>

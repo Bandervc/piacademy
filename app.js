@@ -462,46 +462,12 @@
 
   window.PiApp.modulos.push(iniciarTest);
 
-  // --- Encabezados y títulos personalizados desde datos.textos ---
+  // --- Encabezados y títulos (datos.textos) --------------------------------
+  // DESACTIVADO para el Ciclo Verano 2027: los títulos ahora están escritos
+  // en index.html para que Google y Meta los lean sin JavaScript. Si esto
+  // siguiera activo, pisaría el h1 y el subtítulo con los textos viejos de
+  // datos.textos (Ciclo Integral PUCP y Beca 18).
 
-  function aplicarTextos(datos) {
-    var tx = datos.textos || {};
-    function reemplazarTexto(selector, valor) {
-      if (!valor) return;
-      var el = document.querySelector(selector);
-      if (el) el.textContent = valor;
-    }
-    // La píldora del hero (el badge de arriba del h1)
-    if (tx.heroPildora) {
-      document.querySelectorAll('.animate-ping').forEach(function (ping) {
-        var padre = ping.parentElement;
-        if (padre) {
-          var nodoTexto = padre.childNodes[padre.childNodes.length - 1];
-          if (nodoTexto && nodoTexto.nodeType === 3) nodoTexto.textContent = ' ' + tx.heroPildora;
-        }
-      });
-    }
-    // Título del hero (h1)
-    if (tx.heroTitulo) {
-      var h1 = document.querySelector('section h1');
-      if (h1) h1.innerHTML = tx.heroTitulo;
-    }
-    // Subtítulo del hero
-    if (tx.heroSubtitulo) {
-      var heroP = document.querySelector('section h1 + p');
-      if (heroP) heroP.textContent = tx.heroSubtitulo;
-    }
-    // Título de Beneficios
-    if (tx.beneficiosTitulo) reemplazarTexto('#beneficios h2', tx.beneficiosTitulo);
-    // Título de Audiencia
-    if (tx.audienciaTitulo) reemplazarTexto('#audiencia h2', tx.audienciaTitulo);
-    // Título de Cursos
-    if (tx.cursosTitulo) reemplazarTexto('#temario h2', tx.cursosTitulo);
-    // Título de Inversión
-    if (tx.inversionTitulo) reemplazarTexto('#inversion h2', tx.inversionTitulo);
-  }
-
-  window.PiApp.modulos.push(aplicarTextos);
 
   // --- Códigos de descuento --------------------------------------------------
 
@@ -1022,6 +988,23 @@
 
   window.PiApp.evento = evento;
 
+  // --- Lead al tocar cualquier enlace de WhatsApp (wa.me) -----------------
+  // Los enlaces ya vienen escritos en el HTML con el código de origen al
+  // final del mensaje, por ejemplo "(W1)". Un solo oyente en el documento
+  // cubre todos los botones, incluso los que se agreguen después.
+  function iniciarSeguimientoWhatsApp() {
+    document.addEventListener('click', function (e) {
+      var enlace = e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
+      if (!enlace) return;
+      var texto = '';
+      try { texto = decodeURIComponent((enlace.getAttribute('href').split('text=')[1] || '')); } catch (err) { /* mensaje ilegible */ }
+      var codigo = (texto.match(/\((W\d+)\)\s*$/) || [])[1] || 'sin_codigo';
+      evento('Lead', { content_name: 'WhatsApp ' + codigo, content_category: codigo });
+    });
+  }
+
+  window.PiApp.modulos.push(iniciarSeguimientoWhatsApp);
+
   // --- Preguntas Frecuentes (Acordeón) ---
   function iniciarFaq() {
     var botones = document.querySelectorAll('.faq-boton');
@@ -1305,7 +1288,8 @@
     bindAtributo(datos, document);
     bindWhatsApp(datos, document);
 
-    document.title = datos.marca.nombre + ' | Ciclo Integral PUCP & Beca 18';
+    // El título lo escribe cada página en su <title> (index.html lo lleva
+    // estático para que Google y Meta lo lean sin ejecutar JavaScript).
 
     window.PiApp.modulos.forEach(function (iniciar) { iniciar(datos); });
   });
