@@ -26,7 +26,7 @@ test('no queda texto de la oferta anterior', () => {
   assert.ok(!/PUCP|Beca 18|Ciclo Integral|Zoom|100% Exclusivo|Asesores disponibles/i.test(html));
 });
 
-test('cada enlace wa.me lleva el numero correcto y un codigo (W1 a W6) al final', () => {
+test('cada enlace wa.me lleva el numero correcto y un codigo (W1 a W5) al final', () => {
   const enlaces = html.match(/https:\/\/wa\.me\/[^"]+/g) || [];
   assert.ok(enlaces.length >= 10, 'faltan enlaces de WhatsApp');
   const codigos = new Set();
@@ -37,7 +37,7 @@ test('cada enlace wa.me lleva el numero correcto y un codigo (W1 a W6) al final'
     assert.ok(m, `el mensaje no termina con su código: ${texto}`);
     codigos.add(m[1]);
   });
-  ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'].forEach((c) => assert.ok(codigos.has(c), `falta el código ${c}`));
+  ['W1', 'W2', 'W3', 'W4', 'W5'].forEach((c) => assert.ok(codigos.has(c), `falta el código ${c}`));
 });
 
 test('el Pixel esta en el head, con un solo init y un solo PageView', () => {
@@ -63,4 +63,8 @@ test('hay tres cajas de pronto pago marcadas para el contador', () => {
 test('la imagen para compartir existe y esta declarada', () => {
   assert.ok(fs.existsSync(path.join(__dirname, '..', 'og-imagen.jpg')), 'falta og-imagen.jpg');
   assert.match(html, /og:image" content="https:\/\/profemanu\.vercel\.app\/og-imagen\.jpg"/);
+});
+
+test('ya no hay burbuja para padres en la portada', () => {
+  assert.ok(!/avisoPadres|¿Eres papá o mamá\?|\(W6\)/.test(html));
 });

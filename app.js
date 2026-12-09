@@ -1147,20 +1147,6 @@
 
     var definiciones = [
       {
-        id: 'avisoPadres',
-        clave: 'piAvisoPadres',
-        demora: 4000,
-        scrollMinimo: 300,
-        // Sin enPantalla a propósito: este aviso no se retira solo. Es para
-        // padres de familia, así que se queda hasta que lo cierren con la ✕
-        // o escriban por WhatsApp (mientras esté activo, el del test espera).
-        silencioAlCerrar: 3 * DIA,
-        silencioAlEntrar: 30 * DIA,
-        // Sin evento propio: el clic en su enlace wa.me ya cuenta como Lead
-        // en iniciarSeguimientoWhatsApp.
-        evento: null,
-      },
-      {
         id: 'avisoTest',
         clave: 'piAvisoTest',
         demora: 5000,
