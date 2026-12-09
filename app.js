@@ -982,6 +982,11 @@
       mostrarMonto();
     }
 
+    // El enlace "Continuar por WhatsApp" sigue al aula elegida.
+    function actualizarConsulta() {
+      el('matConsultar').setAttribute('href', N.urlWhatsApp(datos.contacto.whatsapp, N.mensajeConsulta(selAula.value)));
+    }
+
     function irAPaso(numero) {
       paso1.classList.toggle('hidden', numero !== 1);
       paso2.classList.toggle('hidden', numero !== 2);
@@ -995,6 +1000,7 @@
         poblarGrados();
       }
       poblarFormas();   // la fecha de hoy puede haber cambiado las opciones
+      actualizarConsulta();
       mostrarError('');
       irAPaso(1);
       modal.classList.remove('hidden');
@@ -1046,7 +1052,7 @@
       if (e.key === 'Escape' && !modal.classList.contains('hidden')) cerrar();
     });
 
-    selAula.addEventListener('change', function () { poblarGrados(); poblarFormas(); mostrarError(''); });
+    selAula.addEventListener('change', function () { poblarGrados(); poblarFormas(); actualizarConsulta(); mostrarError(''); });
     lista.addEventListener('change', mostrarMonto);
 
     form.addEventListener('submit', function (e) {

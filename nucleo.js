@@ -148,6 +148,18 @@
     return opciones;
   }
 
+  // Mensaje del enlace "Continuar por WhatsApp" del formulario, para quien
+  // prefiere consultar antes de matricularse. Cada aula conserva su código
+  // de origen (W1 a W3); sin aula elegida se usa el general (W5).
+  var CONSULTAS = {
+    kids: 'Hola, quiero info del Ciclo Kids de verano (W1)',
+    escolar: 'Hola, quiero info de Mate Cero Escolar (W2)',
+    preformativo: 'Hola, quiero info del Pre-Formativo de verano (W3)',
+  };
+  function mensajeConsulta(aulaId) {
+    return CONSULTAS[aulaId] || 'Hola, quiero info del ciclo de verano (W5)';
+  }
+
   // Mensaje de WhatsApp que se manda después de pagar. Termina con (W8), el
   // código de origen de las matrículas hechas desde la web.
   function mensajeMatricula(v) {
@@ -191,5 +203,6 @@
     SEMANAS: SEMANAS,
     opcionesPago: opcionesPago,
     mensajeMatricula: mensajeMatricula,
+    mensajeConsulta: mensajeConsulta,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

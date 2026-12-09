@@ -150,3 +150,10 @@ test('mensajeMatricula lleva los datos y termina con el código (W8)', () => {
   ['Carlos Mendoza', 'Ciclo Kids', '5.° de primaria', 'Rosa Ríos', '912345678', 'S/ 135', 'Yape'].forEach((t) => assert.ok(m.includes(t), t));
   assert.ok(/\(W8\)$/.test(m));
 });
+
+test('mensajeConsulta conserva el código de cada aula y usa W5 si no hay aula', () => {
+  assert.ok(/\(W1\)$/.test(N.mensajeConsulta('kids')));
+  assert.ok(/\(W2\)$/.test(N.mensajeConsulta('escolar')));
+  assert.ok(/\(W3\)$/.test(N.mensajeConsulta('preformativo')));
+  assert.ok(/\(W5\)$/.test(N.mensajeConsulta('')));
+});

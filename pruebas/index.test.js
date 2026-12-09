@@ -26,7 +26,7 @@ test('no queda texto de la oferta anterior', () => {
   assert.ok(!/PUCP|Beca 18|Ciclo Integral|Zoom|100% Exclusivo|Asesores disponibles/i.test(html));
 });
 
-test('cada enlace wa.me lleva el numero correcto y un codigo (W1 a W5) al final', () => {
+test('cada enlace wa.me lleva el numero correcto y un codigo (W4 y W5) al final', () => {
   const enlaces = html.match(/https:\/\/wa\.me\/[^"]+/g) || [];
   assert.ok(enlaces.length >= 10, 'faltan enlaces de WhatsApp');
   const codigos = new Set();
@@ -37,7 +37,7 @@ test('cada enlace wa.me lleva el numero correcto y un codigo (W1 a W5) al final'
     assert.ok(m, `el mensaje no termina con su código: ${texto}`);
     codigos.add(m[1]);
   });
-  ['W1', 'W2', 'W3', 'W4', 'W5'].forEach((c) => assert.ok(codigos.has(c), `falta el código ${c}`));
+  ['W4', 'W5'].forEach((c) => assert.ok(codigos.has(c), `falta el código ${c}`));
 });
 
 test('el Pixel esta en el head, con un solo init y un solo PageView', () => {
@@ -104,4 +104,11 @@ test('los precios de nucleo.js coinciden con los escritos en index.html', () => 
     const montos = [...fila.matchAll(/S\/ (\d+)/g)].map((m) => Number(m[1]));
     assert.deepStrictEqual(montos, orden.map((k) => A[k].semanas[r]), `fila ${S[r].etiqueta}`);
   });
+});
+
+test('las tarjetas de aula ya no llevan botón de WhatsApp; la consulta va dentro del formulario', () => {
+  const tarjetas = html.split('<!-- Aula ').slice(1, 4).map((t) => t.split('</article>')[0]);
+  tarjetas.forEach((t) => assert.ok(!/wa\.me|Consultar por WhatsApp/.test(t), 'una tarjeta conserva un botón de WhatsApp'));
+  assert.ok(/id="matConsultar"[^>]*wa\.me\/51934894501/.test(html));
+  assert.ok(/Continuar por WhatsApp/.test(html));
 });
