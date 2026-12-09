@@ -160,11 +160,15 @@
     return CONSULTAS[aulaId] || 'Hola, quiero info del ciclo de verano (W5)';
   }
 
-  // Mensaje de WhatsApp que se manda después de pagar. Termina con (W8), el
-  // código de origen de las matrículas hechas desde la web.
+  // Datos que se recuerdan dentro del mensaje de WhatsApp.
+  var DATOS_PAGO = { numero: '934894501', titular: 'Bander Vargas' };
+
+  // Mensaje de WhatsApp con los datos de la matrícula. Deja claro que falta
+  // la captura del pago, repite el número y el titular, y termina con (W8),
+  // el código de origen de las matrículas hechas desde la web.
   function mensajeMatricula(v) {
     var lineas = [
-      'Hola, acabo de pagar mi matrícula del Ciclo Verano 2027.',
+      'Hola, quiero confirmar mi matrícula del Ciclo Verano 2027.',
       '',
       '*Mis datos:*',
       '- Alumno(a): ' + v.alumno,
@@ -173,9 +177,15 @@
       '- Apoderado: ' + v.apoderado,
       '- WhatsApp de contacto: ' + v.telefono,
       '- Forma de pago: ' + v.forma,
-      '- Monto pagado: S/ ' + v.monto + ' por ' + v.metodo,
+      '- Monto: S/ ' + v.monto + ' por ' + v.metodo,
       '',
-      'Te envío la captura del pago a continuación. (W8)',
+      '*Pendiente de enviar la captura del pago.*',
+      '',
+      'Datos de ' + v.metodo + ':',
+      '- Número: ' + DATOS_PAGO.numero,
+      '- Titular: ' + DATOS_PAGO.titular,
+      '',
+      '(W8)',
     ];
     return lineas.join('\n');
   }
